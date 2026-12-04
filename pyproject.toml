@@ -35,7 +35,7 @@ dependencies = [
 sdk-build = [
   "setuptools==84.2.1",
   "wheel==0.48.0",
-  "packaging==26.3",
+  "packaging==26.4",
 ]
 dev = [
   "cairosvg==2.9.1",
@@ -45,7 +45,7 @@ dev = [
   "setuptools==84.2.1",
 ]
 s3-sdk = [
-    "boto3==1.43.125",
+    "boto3==1.44.12",
 ]
 
 [project.scripts]
@@ -108,5 +108,5 @@ include = ["ls*"]
 build-constraint-dependencies = [
   "setuptools==84.2.1",
   "wheel==0.48.0",
-  "packaging==26.3",
+  "packaging==26.4",
 ]
