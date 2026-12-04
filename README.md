@@ -59,7 +59,7 @@ nonzero status rather than claiming removal.
 <!-- facts-block:start -->
 | Fact | Value |
 |---|---|
-| Current version | `4.94.2` |
+| Current version | `4.95.0` |
 | Supported platforms | `codex, claude-code, cursor, kilo, opencode, openclaw, github-copilot-cli, github-copilot-vscode, cline-cli, cline-vscode, amp-cli, goose-cli, pi-cli, hermes-agent, qwen-code-cli, kimi-cli, factory-droid, antigravity-app, gemini-cli, omp-cli` |
 | Shipped skills | `115` |
 | Workflow packages | `22` |
@@ -112,7 +112,7 @@ The guided installer explains the options, lets you select packages and supporte
 <details>
 <summary>Release included in this checkout</summary>
 
-**Version:** 4.94.2<br>
+**Version:** 4.95.0<br>
 
 <!-- release-summary:start -->
 ## What's new in 4.95.0

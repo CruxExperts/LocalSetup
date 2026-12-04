@@ -1,14 +1,14 @@
 ---
 status: ACTIVE
-version: 4.94
+version: 4.95
 owner_package: generate-docs
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: 034d6c0ad21e16223a3e5fc30542b3fd9f269d6371da49fd5fea4313d1c72985
+  source_provenance_hash: 6ebc98423caf4114af489ef6bae2fc7921c75fbdcafa5bcaf8e9d9157e7063bb
   emitter: generate-docs
-framework_version: 4.94.2
-source_commit: ad3b95d8c034d245b68f42f43db1d713bc82608a
-artifact_sha256: 83fa4f36a47fbcd49882a65dacd469ca784c1ac375f31c03d58fdecb6d176eba
+framework_version: 4.95.0
+source_commit: 78d12af7712bcb135757dee234ddca9d9a4404b1
+artifact_sha256: 4fe1c74eb69fadcc507b8d1dc951a5f97873fa33b8ba279700252103f6b48bbc
 ---
 # Skill Alias Map
 

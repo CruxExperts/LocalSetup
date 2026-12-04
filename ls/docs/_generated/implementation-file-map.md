@@ -1,11 +1,11 @@
 ---
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: 034d6c0ad21e16223a3e5fc30542b3fd9f269d6371da49fd5fea4313d1c72985
+  source_provenance_hash: 6ebc98423caf4114af489ef6bae2fc7921c75fbdcafa5bcaf8e9d9157e7063bb
   emitter: generate-docs
-framework_version: 4.94.2
-source_commit: ad3b95d8c034d245b68f42f43db1d713bc82608a
-artifact_sha256: 38452ae8a492f82c2755c3a661768cf7b509aa2f0d23b71e739f4f513a0d3c2d
+framework_version: 4.95.0
+source_commit: 78d12af7712bcb135757dee234ddca9d9a4404b1
+artifact_sha256: ccae932118b178c70c220f1356695af305bc1f7f61b54aeb1e375fc6ba255c4e
 ---
 # Implementation File Map
 
@@ -926,6 +926,8 @@ artifact_sha256: 38452ae8a492f82c2755c3a661768cf7b509aa2f0d23b71e739f4f513a0d3c2
 | `keep` | `ls/docs/releases/4.94.1.md` |
 | `keep` | `ls/docs/releases/4.94.2.json` |
 | `keep` | `ls/docs/releases/4.94.2.md` |
+| `keep` | `ls/docs/releases/4.95.0.json` |
+| `keep` | `ls/docs/releases/4.95.0.md` |
 | `keep` | `ls/docs/scrapling-cheat-sheet.md` |
 | `keep` | `ls/lib/data_paths.sh` |
 | `keep` | `ls/lib/deps.py` |

@@ -1,6 +1,6 @@
 ---
 status: ACTIVE
-version: 4.94
+version: 4.95
 owner_skill: ls-script-docs-authoring
 ---
 

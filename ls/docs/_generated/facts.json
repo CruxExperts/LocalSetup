@@ -1,5 +1,5 @@
 {
-  "major_minor": "4.94",
+  "major_minor": "4.95",
   "platform_count": 20,
   "platforms": [
     {
@@ -125,16 +125,16 @@
   ],
   "provenance": {
     "artifact_path": "ls/docs/_generated/facts.json",
-    "artifact_sha256": "0fbfde4dc90e89818280cc5ff7dcc4007fe1fb90cd93c2481c0e77f0b80a795a",
+    "artifact_sha256": "f4541e7e67c042520526ea170e316dc198d6363592631dae5705c8c94c52a2a1",
     "emitter": "generate-docs",
-    "framework_version": "4.94.2",
+    "framework_version": "4.95.0",
     "schema_version": 1,
-    "source_commit": "ad3b95d8c034d245b68f42f43db1d713bc82608a",
-    "source_dirty": false,
-    "source_provenance_hash": "034d6c0ad21e16223a3e5fc30542b3fd9f269d6371da49fd5fea4313d1c72985",
-    "source_root_id": "2f3379c0dbec92336a8ce6c1a2798154b984df32ab74b127fecd6b30ca510a82",
+    "source_commit": "78d12af7712bcb135757dee234ddca9d9a4404b1",
+    "source_dirty": true,
+    "source_provenance_hash": "6ebc98423caf4114af489ef6bae2fc7921c75fbdcafa5bcaf8e9d9157e7063bb",
+    "source_root_id": "e5c707bf7a0588653b4c034a8aea33a2c25696cfc9ef86b951358760a4bd72e2",
     "source_tag": null,
-    "source_tree_sha": "0a7dda33e3fd0147793ef6106bd78b4bd09023f1"
+    "source_tree_sha": "084cca229bf3280c294f1aca98fca76363f3cc79"
   },
   "skill_count": 115,
   "skills": [
@@ -2069,7 +2069,7 @@
       "version": "1.0"
     }
   ],
-  "version": "4.94.2",
+  "version": "4.95.0",
   "workflow_count": 22,
   "workflows": [
     {
