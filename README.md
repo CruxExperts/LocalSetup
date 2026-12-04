@@ -115,18 +115,15 @@ The guided installer explains the options, lets you select packages and supporte
 **Version:** 4.94.2<br>
 
 <!-- release-summary:start -->
-## What's new in 4.94.2
+## What's new in 4.95.0
 
-LocalSetup 4.94.2 integrates reviewed dependencies and terminal maintenance, including bounded, generation-safe qualification of newly started native popup helpers.
+LocalSetup 4.95.0 makes managed terminal and agent processes easier to identify and documents how to verify abandoned session cleanup.
 
-- Show compact application and command context through a shared resolver, formatter and native readback check. Keep declared dispatch, observed ancestry, caller assertions and verified LocalSetup package versions distinct; mark abbreviated or omitted command layers.
-- Name explicitly requested Docker or Podman containers from the complete engine inventory, including stopped containers, and verify by native container ID. Preserve orchestrator-owned names and report inner-process naming separately.
-- Collect eligible abandoned native terminal sessions without adopting or replaying commands. Preserve live workloads, admitted members, attached viewers and uncertain native state; report partial collection as a nonzero result.
-- Include controller-owned remote diagnostics, private diagnostic staging, managed-generation absence fencing, user file-organization guidance, and centralized configuration-backup guidance.
-- Complete the reviewed Python dependency update, synchronize the packaged SDK runtime lock and integrity receipt, and regenerate both S3 skill exports. Preserve immutable workflow action pins and the reviewed SDK helper-permission correction.
-- Wait briefly for a newly started popup helper to expose exact command identity, without relaunching or extending the dialog deadline. Preserve exact helper generation, endpoint and primary-client checks before private form admission; unresolved identity stays unknown.
+- Show the parsed command or fixed worker role in Linux process listings for managed shell actions, native terminal helpers and isolated LSCli workers. Workers apply their own names after exec.
+- Let Docker or Podman choose the container name with the process-name create command's orchestrated option. Inspect the result by native container ID without injecting a fixed name or label.
+- Use the retained session handle and collector result to diagnose abandoned sessions. The guide distinguishes waiting for independent collection from confirmed endpoint removal.
 
-See the [4.94.2 release guide](ls/docs/releases/4.94.2.md) for compatibility, updating, and verification.
+See the [4.95.0 release guide](ls/docs/releases/4.95.0.md) for compatibility, updating, and verification.
 <!-- release-summary:end -->
 
 </details>

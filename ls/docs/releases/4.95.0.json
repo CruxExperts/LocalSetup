@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "version": "4.95.0",
+  "source_commit": "45a5264cdebd7ce06c7db53d9c331d9864870657",
+  "baseline_tag": "v4.94.2",
+  "summary": "LocalSetup 4.95.0 makes managed terminal and agent processes easier to identify and documents how to verify abandoned session cleanup.",
+  "highlights": [
+    {
+      "text": "Show the parsed command or fixed worker role in Linux process listings for managed shell actions, native terminal helpers and isolated LSCli workers. Workers apply their own names after exec.",
+      "evidence": [
+        "45a5264cdebd7ce06c7db53d9c331d9864870657",
+        "ls/core/terminal_ops/command_native_control.py",
+        "ls/core/agent/cli.py",
+        "ls/docs/BRANDING.md"
+      ]
+    },
+    {
+      "text": "Let Docker or Podman choose the container name with the process-name create command's orchestrated option. Inspect the result by native container ID without injecting a fixed name or label.",
+      "evidence": [
+        "ls/core/process_naming_cli.py",
+        "ls/tests/test_process_naming_container.py",
+        "ls/docs/COMMAND_REFERENCE.md"
+      ]
+    },
+    {
+      "text": "Use the retained session handle and collector result to diagnose abandoned sessions. The guide distinguishes waiting for independent collection from confirmed endpoint removal.",
+      "evidence": [
+        "39b1821c59397c75758159adcd62e6d68a68acfc",
+        "ls/docs/TMUX_TERMINAL_MODE.md",
+        "ls/tests/test_shell_commands.py"
+      ]
+    }
+  ],
+  "compatibility": [
+    "Process IDs and container IDs remain authoritative. Naming uses public parser choices and fixed roles. It leaves command arguments, signals and exit status intact.",
+    "Linux provides native process name readback. External programs and inner container processes need to cooperate after exec. Compose retains authority for replica names and scale.",
+    "An existing same-user collector can remove eligible abandoned sessions after the idle grace period. Existing installed runtimes and scheduled collectors keep their own update and enrollment boundaries."
+  ],
+  "update": [
+    "Use the standard LocalSetup update procedure for installed consumers. For a partial collector result, inspect the retained handle and wait for the blocking state to change before retrying.",
+    "Use the orchestrated option on the container creation command when the engine should assign the name. Use the orchestrated-name option for a caller-supplied name."
+  ],
+  "verification": [
+    "The focused suite passed 184 naming, CLI and terminal tests. The final naming and agent sandbox checks passed 66 tests. A disposable native controller reached waiting_collector with a stable session record, then the collector removed the endpoint and retained the record.",
+    "Live Docker and rootless Podman checks verified the first three object names and cleanup by container ID. A cooperating Docker process kept its argv and exit status, and Compose created two replicas with its own names.",
+    "Verify the release archive with its .sha256 checksum and .cdx.json SBOM sidecars, the signed tag and the GitHub build provenance before adoption."
+  ]
+}
