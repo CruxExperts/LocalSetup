@@ -15,12 +15,12 @@
     "emitter": "generate-docs",
     "framework_version": "4.95.0",
     "schema_version": 1,
-    "source_commit": "b823049d6c185ebaabf60eda1c0d634e1819d668",
+    "source_commit": "053e2adfd14aa5ac578f8892d56742ffdf276cc8",
     "source_dirty": false,
-    "source_provenance_hash": "84cd7dbe2b41009feb20d5dd18aba57faa6c9f23e2f5f28ac819640601a98fdd",
-    "source_root_id": "59b91f95d9bb97732aef7fc74b594f2b5788f517f1a068aff28bc750ac366c28",
+    "source_provenance_hash": "b9cbd08445cc71ed901ae75b78dca8ab06df1ace036622d2a98195311bbb0734",
+    "source_root_id": "3ce6f31e433e8f0bdc738629288d8fe86557f58bb494edbb72de812af39c8c50",
     "source_tag": null,
-    "source_tree_sha": "24535548eee1d0b1ad7e8585c5bec998cf79b7cb"
+    "source_tree_sha": "503eb92eb195b97f2aff314298b37547988370c2"
   },
   "schema_version": 1,
   "skills": [
