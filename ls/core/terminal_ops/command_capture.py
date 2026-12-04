@@ -11,6 +11,8 @@ import tempfile
 import time
 from typing import BinaryIO
 
+from ..branding import FRAMEWORK_COMMAND
+from ..process_identity import set_process_name
 from .command_state import ShellCommandError, atomic_json, log_lock, read_json
 
 
@@ -206,6 +208,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-bytes", type=int, required=True)
     parser.add_argument("--operation")
     args = parser.parse_args(argv)
+    set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "capture"))
     return drain_stream(Path(args.log), Path(args.cursor), Path(args.drained),
                         max_bytes=args.max_bytes,
                         operation_path=Path(args.operation) if args.operation else None)

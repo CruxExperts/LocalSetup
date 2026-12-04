@@ -19,6 +19,36 @@ print(json.dumps([Path('/proc/self/comm').read_text().strip(), before == Path('/
     assert json.loads(result.stdout) == ["LS-v9.8.7", True]
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux process-name contract")
+def test_native_controller_names_its_own_process_at_dispatch():
+    code = """from pathlib import Path
+from ls.core import process_identity
+from ls.core.terminal_ops import command_native_control
+
+process_identity.framework_version = lambda: '9.8.7'
+before = Path('/proc/self/cmdline').read_bytes()
+
+class Service:
+    def run_native_control_loop(self, path):
+        assert path == Path('/fixture/session.json')
+        assert Path('/proc/self/cmdline').read_bytes() == before
+        print(Path('/proc/self/comm').read_text().strip())
+        return 23
+
+command_native_control._service = lambda path: Service()
+raise SystemExit(command_native_control.main(['--session-record', '/fixture/session.json', '--serve']))
+"""
+    from ls.core.branding import FRAMEWORK_COMMAND
+    from ls.core.process_identity import NameContext, bounded_name
+
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=10)
+    assert result.returncode == 23, result.stderr
+    names = {bounded_name(NameContext("LS", version="9.8.7", version_verified=True, index=index,
+                                      command_path=(FRAMEWORK_COMMAND, "shell", "control", "serve")), 15)
+             for index in range(64)}
+    assert result.stdout.rstrip("\n") in names
+
+
 def test_format_context_version_index_and_safe_components():
     from ls.core.process_identity import NameContext, NameFormat, format_name, next_available_index
 

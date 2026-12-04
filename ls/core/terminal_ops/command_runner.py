@@ -785,8 +785,9 @@ def run_operation(
 
 
 def main(argv: list[str] | None = None) -> int:
+    from ..branding import FRAMEWORK_COMMAND
     from ..process_identity import set_process_name
-    set_process_name("runner")
+    set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "run", "runner"))
     parser = argparse.ArgumentParser()
     parser.add_argument("--operation", required=True)
     parser.add_argument("--payload", required=True)

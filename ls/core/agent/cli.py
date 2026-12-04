@@ -94,6 +94,9 @@ def main(argv: list[str] | None = None, *, default_runtime_root: Path | None = N
     read.add_argument('--max-pages', type=int, default=1,
                       help='Maximum pages in this invocation (default: 1; maximum: 2048)')
     args = parser.parse_args(effective_argv)
+    if args.command is not None:
+        from ..process_identity import set_process_name
+        set_process_name(command_path=(CLI_COMMAND, args.command))
     if args.command == 'control-http-relay':
         from .control_http_server import main as http_relay_main
         return http_relay_main(args)

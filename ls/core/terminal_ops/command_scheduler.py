@@ -23,6 +23,8 @@ import tomllib
 from typing import Any, Callable, Iterator, Mapping
 import uuid
 
+from ..branding import FRAMEWORK_COMMAND
+from ..process_identity import set_process_name
 from .command_state import ShellCommandError, private_root, private_root_path
 
 
@@ -1313,6 +1315,7 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("--schedule-id", required=True)
     run_parser.add_argument("--binding-sha256", required=True)
     args = parser.parse_args(argv)
+    set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "schedule", args.action))
     try:
         source = _source_root(args.source_root)
         module_root = Path(__file__).resolve().parents[3]

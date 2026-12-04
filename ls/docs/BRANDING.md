@@ -189,7 +189,12 @@ components; it is never inferred from process ancestry or private command
 arguments. The root CLI declares the validated `localsetup` and command layers;
 the process-name domain also declares its parsed action. Deeper delegated domains
 without validated metadata remain incomplete, rather than guessed from argv.
-The early `llm` and `agent` dispatch boundaries retain their existing naming.
+Managed shell actions, the native controller, capture, finalization and
+scheduled collection use their parsed action or fixed role for display. LSCli
+uses its parsed command, and its protected commands and isolated workers apply
+their own roles after exec. The `llm` alias uses the same completion role.
+These names use declared dispatch without paths, task IDs, profile selections
+or workload arguments.
 
 The pure formatter accepts a caller-asserted verified version; that assertion is
 not independent evidence of the running version. The resolver identifies an
@@ -236,6 +241,9 @@ independent; the latter needs a cooperating application and is not observed by
 the container API. Image tags do not verify versions; caller assertions are not
 independent version evidence.
 The same boundary is available through `localsetup process-name create`.
+`--orchestrated` leaves the name to the engine; `--orchestrated-name NAME`
+preserves a name selected by the caller. Both avoid adding a fixed LocalSetup
+name or label and verify the result by container ID.
 Only the explicit engine choice and optional orchestrator name are accepted as
 engine/create configuration; arbitrary option tokens are not forwarded. The
 command following the image is passed through as workload argv.

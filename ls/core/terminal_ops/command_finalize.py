@@ -8,6 +8,8 @@ import re
 import time
 from typing import Any, Mapping
 
+from ..branding import FRAMEWORK_COMMAND
+from ..process_identity import set_process_name
 from .command_service import ShellCommandService
 from .command_state import ShellCommandError, atomic_json, read_json, session_lock
 
@@ -344,6 +346,7 @@ def main() -> int:
     target.add_argument("--pane")
     target.add_argument("--detached", action="store_true")
     args = parser.parse_args()
+    set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "finalize"))
     return finalize_detached(args.session_record) if args.detached else finalize(args.session_record, args.pane)
 
 

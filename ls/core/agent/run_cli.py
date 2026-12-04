@@ -396,6 +396,8 @@ def failure(format, sequence, status, code, diagnostic, *, output_fd=1, diagnost
 def main(argv=None):
     parser = argparse.ArgumentParser(prog=CLI_COMMAND+' run')
     arguments(parser);args=defaults(parser.parse_args(argv))
+    from ..process_identity import set_process_name
+    set_process_name(command_path=(CLI_COMMAND, 'run'))
     if not sys.flags.isolated or not sys.dont_write_bytecode or not Path(__file__).resolve().is_relative_to(Path(sys.prefix).resolve()):
         print(f'{CLI_NAME} run requires its protected installed runtime.',file=sys.stderr);return 3
     if not math.isfinite(args.timeout) or not 0<args.timeout<=3600:

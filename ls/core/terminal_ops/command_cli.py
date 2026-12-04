@@ -17,6 +17,8 @@ from .command_state import ShellCommandError, make_owner_binding
 from .join_banner import JoinBannerError, render_join_banner, validate_join_entry
 from ..application_profiles.service import resolve_profile, resolve_tmux_runtime_profile
 from ..branding.terminal import color_capable as _color_capable
+from ..branding import FRAMEWORK_COMMAND
+from ..process_identity import set_process_name
 
 
 def _bounded_file(path: str, maximum: int, label: str) -> bytes:
@@ -509,6 +511,10 @@ def main(
     home: Path,
 ) -> int:
     args = build_parser().parse_args(argv)
+    path = (FRAMEWORK_COMMAND, "shell", args.action)
+    if args.action == "schedule":
+        path += (args.schedule_action,)
+    set_process_name(command_path=path)
     try:
         service = ShellCommandService(args.state_root, source_root=source_root)
         owner = None

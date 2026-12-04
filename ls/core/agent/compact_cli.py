@@ -53,6 +53,8 @@ def main(argv=None):
     from .run_cli import failure
     parser=argparse.ArgumentParser(prog=CLI_COMMAND+' compact');arguments(parser)
     args=defaults(parser.parse_args(argv))
+    from ..process_identity import set_process_name
+    set_process_name(command_path=(CLI_COMMAND, 'compact'))
     if not sys.flags.isolated or not sys.dont_write_bytecode or not Path(__file__).resolve().is_relative_to(Path(sys.prefix).resolve()):
         return failure('text',0,'failed',3,'compaction requires its protected installed runtime.')
     if not math.isfinite(args.timeout) or not 0<args.timeout<=3600:

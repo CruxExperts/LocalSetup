@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 from typing import Sequence
 
+from ..branding import FRAMEWORK_COMMAND
+from ..process_identity import set_process_name
 from .command_service import ShellCommandService
 from .command_state import ShellCommandError
 
@@ -51,9 +53,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.serve:
         if args.action is not None or args.client_pid is not None:
             return 2
+        set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "control", "serve"))
         return service.run_native_control_loop(path)
     if args.action is None or args.client_pid is None:
         return 2
+    set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "control", args.action))
     try:
         result = service.native_control_event(
             path, args.client_pid, args.action,

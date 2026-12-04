@@ -83,6 +83,9 @@ def main(argv=None,*,protected=False,default_runtime_root=None):
     model=None;cancelled=threading.Event();previous={};dispatched=False
     try:
         args=arguments(argv,default_runtime_root=default_runtime_root)
+        from ..branding import CLI_COMMAND
+        from ..process_identity import set_process_name
+        set_process_name(command_path=(CLI_COMMAND, 'complete'))
         import math
         if not math.isfinite(args.timeout) or not 0<args.timeout<=3600:raise ValueError('Invalid timeout')
         expires=time.monotonic()+args.timeout

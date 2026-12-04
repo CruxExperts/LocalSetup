@@ -16,6 +16,9 @@ def main() -> int:
         if sys.argv[1:] not in (['--probe'], ['--serve']) or not sys.flags.isolated or not sys.dont_write_bytecode:
             raise ValueError('SDK worker requires isolated Python, disabled bytecode writes and a supported worker mode')
         serving = sys.argv[1:] == ['--serve']
+        from ..branding import CLI_COMMAND
+        from ..process_identity import set_process_name
+        set_process_name(command_path=(CLI_COMMAND, 'sdk-worker', 'serve' if serving else 'probe'))
         if serving:
             probe_request(sys.stdin.buffer.read(MAX_REQUEST + 1))
             sys.stdout.buffer.write(event(0, 'ready', {}))

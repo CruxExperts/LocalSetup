@@ -77,8 +77,9 @@ def stop(service, handle, owner):
 
 def main(argv=None):
     from websockets.exceptions import ConnectionClosed
+    from ..branding import FRAMEWORK_COMMAND
     from ..process_identity import set_process_name
-    set_process_name("activity")
+    set_process_name(command_path=(FRAMEWORK_COMMAND, "shell", "activity"))
     parser = ArgumentParser()
     parser.add_argument("--session-record", type=Path, required=True)
     parser.add_argument("--thread", required=True)

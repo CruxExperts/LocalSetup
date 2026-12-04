@@ -449,13 +449,17 @@ selected compact form, including `--no-scope` and `--no-version`; expanded
 declared context is not inferred from it. If the native form cannot fit, format
 reports `unsupported`, the full name, a null expected name and a detail.
 Index zero is omitted; subsequent instances use `-1`, `-2`, and so on.
+The managed shell and LSCli apply names from their parsed commands. Owned
+terminal helpers and isolated LSCli workers apply their own names when they
+start. Naming does not alter how an external command is launched.
 
 Create explicitly creates (but does not start) a Docker or Podman container;
 it selects a name using the complete engine inventory and reports the object ID
 and verification status as JSON. Arguments after the image, including those
 after a literal `--`, are passed to the image, not interpreted as engine options.
-For a caller-owned orchestrator name, pass `--orchestrated-name NAME` before the
-image; this preserves that name rather than injecting a LocalSetup label. No
+Use `--orchestrated` before the image to let the engine choose the name, or
+pass `--orchestrated-name NAME` to preserve a name supplied by the caller.
+Neither option injects a LocalSetup label. No
 arbitrary engine or create options are accepted. Container object naming is
 independent of inner process naming, which requires a cooperating application to
 set its own name after exec and is not verified by this command. Unsupported or

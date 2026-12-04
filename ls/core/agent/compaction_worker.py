@@ -11,6 +11,9 @@ from .sdk_imports import activate
 
 
 def main():
+    from ..branding import CLI_COMMAND
+    from ..process_identity import set_process_name
+    set_process_name(command_path=(CLI_COMMAND, 'compact', 'compaction-worker'))
     channel=None
     try:
         if not sys.flags.isolated or not sys.dont_write_bytecode or len(sys.argv)!=5:

@@ -122,6 +122,27 @@ def test_canonical_cli_format_and_verify(monkeypatch, tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["status"] == "verification_failed"
 
 
+def test_cli_preserves_engine_name_without_injecting_a_name_or_label(monkeypatch, capsys):
+    import json
+    from ls.core import process_identity, process_naming_cli
+
+    native_id = "c" * 64
+    calls = []
+
+    def run(argv, **_kwargs):
+        calls.append(argv)
+        return CompletedProcess(argv, 0, native_id if argv[1] == "create" else "/engine-worker", "")
+
+    monkeypatch.setattr(process_identity, "set_process_name", lambda **kwargs: True)
+    monkeypatch.setattr("ls.core.process_naming_container.subprocess.run", run)
+    assert process_naming_cli.main(["create", "--who", "worker", "--orchestrated", "image", "--", "serve"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["observed_name"] == "engine-worker"
+    assert payload["naming_disposition"] == "engine_name_preserved"
+    assert calls == [["docker", "create", "image", "serve"],
+                     ["docker", "inspect", "--format", "{{.Name}}", native_id]]
+
+
 @pytest.mark.parametrize("action", ["format", "verify", "resolve"])
 def test_cli_resolution_uses_selected_format_options(monkeypatch, capsys, action):
     import json
