@@ -713,6 +713,15 @@ pending rather than authorizing deletion. If any session remains pending, the
 collector returns `state: partial`, `ok: false` and a nonzero CLI exit status;
 callers must not interpret a completed inspection as confirmed removal.
 
+For an abandoned-session report, use the retained session handle to collect
+its status and the collector result. Record the release version, cleanup
+state and whether the collector lists that handle as removed or pending.
+An eligible detached session may stay in `waiting_collector` until the
+independent collector runs. Retry only after the relevant state changes,
+such as idle grace elapsing or the last attached viewer leaving. Keep native
+process and endpoint identities for local diagnosis, and omit private paths,
+command arguments and host identities from a public report.
+
 Disconnect alone does not establish abandonment. Normal exit confirms actual
 cleanup or reports pending resources; crash cleanup receipts are available on
 the next startup or status check. A verified replacement after collection creates
