@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 from collections import Counter
+import datetime as dt
 import hashlib
 import importlib.util
 import io
@@ -22,6 +23,9 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "ls" / "skills" / "ls-agent-capability-routing"
 SCRIPT = SKILL / "scripts" / "agent_routing.py"
+REVIEW_DATE = dt.date.fromisoformat(json.loads(
+    (SKILL / "resources/model-capability-matrix/snapshot.json").read_text(encoding="utf-8")
+)["reviewed_at"])
 VALID_REQUEST = {
     "schema": "agent_routing_request_v1",
     "task_class": "routine",
@@ -30,15 +34,42 @@ VALID_REQUEST = {
 }
 
 
-def run_select(request: dict[str, Any], *, script: Path = SCRIPT) -> dict[str, Any]:
-    result = subprocess.run(
-        [sys.executable, "-I", str(script), "select", "--request", "-"],
-        input=json.dumps(request),
+# A fixture clock keeps validation of the original, digest-bound resource
+# independent of the calendar. The isolated child still runs the real CLI.
+SELECT_AT_REVIEW_DATE = """\
+import datetime as dt
+import runpy
+import sys
+
+review_date = dt.date.fromisoformat(sys.argv[1])
+class ReviewDate(dt.date):
+    @classmethod
+    def today(cls):
+        return review_date
+
+dt.date = ReviewDate
+del sys.argv[:2]
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
+
+
+def run_selector(
+    request: str, *, script: Path = SCRIPT, payload: str | None = None, cwd: Path | None = None,
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-I", "-c", SELECT_AT_REVIEW_DATE, REVIEW_DATE.isoformat(),
+         str(script), "select", "--request", request],
+        input=payload,
         text=True,
         capture_output=True,
+        cwd=cwd,
         env={"PYTHONPATH": ""},
         check=False,
     )
+
+
+def run_select(request: dict[str, Any], *, script: Path = SCRIPT) -> dict[str, Any]:
+    result = run_selector("-", script=script, payload=json.dumps(request))
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
 
@@ -71,6 +102,13 @@ def load_selector_module(script: Path):
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
     spec.loader.exec_module(module)
+
+    class ReviewDate(dt.date):
+        @classmethod
+        def today(cls):
+            return REVIEW_DATE
+
+    module.dt = types.SimpleNamespace(date=ReviewDate)
     return module
 
 
@@ -224,7 +262,7 @@ def test_authenticated_catalog_expiry_is_inclusive(
     expiry = module.dt.date.fromisoformat(
         load_json(SKILL / "resources/model-capability-matrix/snapshot.json")["fresh_until"]
     )
-    today = expiry + module.dt.timedelta(days=days_after_expiry)
+    today = expiry + dt.timedelta(days=days_after_expiry)
 
     class ReviewDate(module.dt.date):
         @classmethod
@@ -363,13 +401,7 @@ def test_request_file_and_stdin_accept_normal_bounded_requests(tmp_path: Path) -
     request.write_bytes(json.dumps(VALID_REQUEST).encode("utf-8"))
 
     file_receipt = run_select(VALID_REQUEST, script=SCRIPT)
-    result = subprocess.run(
-        [sys.executable, "-I", str(SCRIPT), "select", "--request", str(request)],
-        text=True,
-        capture_output=True,
-        env={"PYTHONPATH": ""},
-        check=False,
-    )
+    result = run_selector(str(request))
     assert result.returncode == 0, result.stderr
     path_receipt = json.loads(result.stdout)
 
@@ -387,21 +419,8 @@ def test_cli_rejects_valid_json_with_legal_trailing_whitespace_over_limit(tmp_pa
 
     request = tmp_path / "oversized-valid-request.json"
     request.write_bytes(payload)
-    file_result = subprocess.run(
-        [sys.executable, "-I", str(SCRIPT), "select", "--request", str(request)],
-        text=True,
-        capture_output=True,
-        env={"PYTHONPATH": ""},
-        check=False,
-    )
-    stdin_result = subprocess.run(
-        [sys.executable, "-I", str(SCRIPT), "select", "--request", "-"],
-        input=payload.decode("utf-8"),
-        text=True,
-        capture_output=True,
-        env={"PYTHONPATH": ""},
-        check=False,
-    )
+    file_result = run_selector(str(request))
+    stdin_result = run_selector("-", payload=payload.decode("utf-8"))
     for result in (file_result, stdin_result):
         assert result.returncode == 0
         receipt = json.loads(result.stdout)
@@ -423,21 +442,8 @@ def test_cli_normalizes_bounded_json_decoder_failures(
 ) -> None:
     request = tmp_path / "decoder-failure.json"
     request.write_text(payload, encoding="utf-8")
-    file_result = subprocess.run(
-        [sys.executable, "-I", str(SCRIPT), "select", "--request", str(request)],
-        text=True,
-        capture_output=True,
-        env={"PYTHONPATH": ""},
-        check=False,
-    )
-    stdin_result = subprocess.run(
-        [sys.executable, "-I", str(SCRIPT), "select", "--request", "-"],
-        input=payload,
-        text=True,
-        capture_output=True,
-        env={"PYTHONPATH": ""},
-        check=False,
-    )
+    file_result = run_selector(str(request))
+    stdin_result = run_selector("-", payload=payload)
     for result in (file_result, stdin_result):
         assert result.returncode == 0
         receipt = json.loads(result.stdout)
@@ -653,7 +659,7 @@ def test_selector_keeps_held_static_resource_fd_after_postopen_replacement(
     receipt = run_loaded_select(module, monkeypatch, capsys)
     assert swapped
     assert directory or target_read_seen
-    assert receipt["status"] == "selected"
+    assert receipt["status"] == "selected", receipt
     assert receipt["reason"] == "selected_static_reviewed"
 
 

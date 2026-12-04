@@ -4,10 +4,9 @@ import ast
 import json
 import os
 from pathlib import Path
-import subprocess
-import sys
 
 from ls.core.apply_packages import install_managed_packages
+from ls.tests.test_agent_routing import run_selector
 from ls.tests.test_install_flow import make_temp_repo
 
 
@@ -57,16 +56,8 @@ def test_installed_agent_routing_package_is_self_contained_and_static(tmp_path: 
             "required_capabilities": [],
         }
     )
-    result = subprocess.run(
-        [sys.executable, "-I", str(script), "select", "--request", "-"],
-        input=request,
-        text=True,
-        capture_output=True,
-        cwd=outside,
-        env={**os.environ, "PYTHONPATH": ""},
-        check=False,
-    )
+    result = run_selector("-", script=script, payload=request, cwd=outside)
     assert result.returncode == 0, result.stderr
     receipt = json.loads(result.stdout)
-    assert receipt["status"] == "selected"
+    assert receipt["status"] == "selected", receipt
     assert receipt["selection_policy"] == "static_reviewed_only"
