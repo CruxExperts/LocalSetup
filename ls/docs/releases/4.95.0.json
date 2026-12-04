@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "4.95.0",
-  "source_commit": "b5f06567399bb63c288c1fcb75b8e2ffd5e57b23",
+  "source_commit": "986ed57208d9808d28a3085b607ab3546f31825e",
   "baseline_tag": "v4.94.2",
   "summary": "LocalSetup 4.95.0 makes managed terminal and agent processes easier to identify and documents how to verify abandoned session cleanup.",
   "highlights": [
@@ -11,7 +11,8 @@
         "45a5264cdebd7ce06c7db53d9c331d9864870657",
         "ls/core/terminal_ops/command_native_control.py",
         "ls/core/agent/cli.py",
-        "ls/docs/BRANDING.md"
+        "ls/docs/BRANDING.md",
+        "ls/core/terminal_ops/command_scheduler.py"
       ]
     },
     {
@@ -44,6 +45,7 @@
     "The focused suite passed 184 naming, CLI and terminal tests. The final naming and agent sandbox checks passed 66 tests. A disposable native controller reached waiting_collector with a stable session record, then the collector removed the endpoint and retained the record.",
     "Live Docker and rootless Podman checks verified the first three object names and cleanup by container ID. A cooperating Docker process kept its argv and exit status, and Compose created two replicas with its own names.",
     "The routing and activity fixture checks passed 83 tests. Routing tests use the reviewed date for authenticated fixture data and separately check expiry. The expired bundled catalog still returns resource_stale at runtime.",
+    "The scheduler passed 20 focused tests, including verification of the exact naming source before the scheduled collector starts.",
     "Verify the release archive with its .sha256 checksum and .cdx.json SBOM sidecars, the signed tag and the GitHub build provenance before adoption."
   ]
 }
