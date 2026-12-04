@@ -48,7 +48,7 @@ _SOURCE_FILES = (
     "ls/__init__.py", "ls/core/__init__.py", "ls/core/paths.py",
     "ls/core/models.py", "ls/core/schema.py", "pyproject.toml", "uv.lock",
     "ls/core/framework_version.py", "ls/core/versioning_models.py", "VERSION",
-    "ls/core/process_identity.py",
+    "ls/core/process_identity.py", "ls/core/branding/__init__.py",
     "ls/core/cli_help.py",
 )
 _SOURCE_CONFIG_GLOBS = (

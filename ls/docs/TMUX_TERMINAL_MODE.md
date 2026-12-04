@@ -749,6 +749,8 @@ replaying it. Overlapping runs skip, and changed source or runtime dependencies
 stop dispatch. A reboot requires an explicit same-host rebind; changes to the
 recipe, source or authority require a new grant. No package installation, daemon
 or privileged scheduler is added.
+The scheduled collector's display name uses the same verified source binding as
+the cleanup code. A changed naming module also requires requalification.
 
 The initial profile fixes the collector interval at 60 seconds and keeps observer
 protection enabled. Family startup reapplies the validated branded baseline. Other validated
