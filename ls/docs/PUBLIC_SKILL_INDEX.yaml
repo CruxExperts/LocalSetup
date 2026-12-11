@@ -5,7 +5,7 @@ schema_version: 2
 sources:
 - https://github.com/VoltAgent/awesome-openclaw-skills
 - https://github.com/anthropics/skills/tree/main/skills
-updated: '2026-07-03T06:27:06Z'
+updated: '2026-12-11T05:56:11Z'
 skills:
 - name: agent-commons
   description: Consult, commit, extend, and challenge reasoning chains.
@@ -895,6 +895,133 @@ skills:
   quality_signals:
     has_description: true
     description_length: 36
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: ditto-profile
+  description: Load your mined personal profile so agents work like you.
+  url: https://clawhub.ai/ohad6k/ditto-profile
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Load your mined personal profile so agents work like you.
+  summary_long: 'Load your mined personal profile so agents work like you. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 57
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: skill-navigator
+  description: Recommends the right installed local Agent Skill.
+  url: https://clawhub.ai/grubbylee/skills/skill-navigator
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Recommends the right installed local Agent Skill.
+  summary_long: Recommends the right installed local Agent Skill. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 49
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: emulo
+  description: Load your mined personal profile so agents work like you.
+  url: https://clawhub.ai/ohad6k/emulo
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Load your mined personal profile so agents work like you.
+  summary_long: 'Load your mined personal profile so agents work like you. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 57
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: orca-replay
+  description: Replay and debug past coding-agent runs from their recordings.
+  url: https://clawhub.ai/xizhuomengcontin/orca-replay
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Replay and debug past coding-agent runs from their recordings.
+  summary_long: Replay and debug past coding-agent runs from their recordings. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  - command_execution
+  quality_signals:
+    has_description: true
+    description_length: 62
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: zambo
+  description: 'Give your AI hands: 120 MCP tools via one URL.'
+  url: https://clawhub.ai/zambodotdev/skills/zambo
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: 'Give your AI hands: 120 MCP tools via one URL.'
+  summary_long: 'Give your AI hands: 120 MCP tools via one URL. May require network access.'
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 46
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: deja-search
+  description: Search past coding agent sessions across 44 harnesses locally.
+  url: https://clawhub.ai/vshulcz/deja-search
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Search past coding agent sessions across 44 harnesses locally.
+  summary_long: 'Search past coding agent sessions across 44 harnesses locally. Primary capabilities: search. May require network access.'
+  capabilities:
+  - search
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 62
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: deja-reflect
+  description: Review session decisions and recurring command failures, then save durable project rules with deja remember.
+  url: https://clawhub.ai/vshulcz/deja-reflect
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Review session decisions and recurring command failures, then save durable project rules with deja remember.
+  summary_long: 'Review session decisions and recurring command failures, then save durable project rules with deja remember. Primary capabilities: github, automation. May require network access.'
+  capabilities:
+  - github
+  - automation
+  requirements: []
+  risk_flags:
+  - external_network
+  - file_write
+  - command_execution
+  quality_signals:
+    has_description: true
+    description_length: 108
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -1892,6 +2019,40 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: website-generator
+  description: Describe your business and B12 builds a polished, launch-ready website right from your agent. No code, no designer, no waiting.
+  url: https://clawhub.sh/clowreed/skills/website-generator
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Describe your business and B12 builds a polished, launch-ready website right from your agent.
+  summary_long: Describe your business and B12 builds a polished, launch-ready website right from your agent. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 127
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: webly
+  description: Publish websites or share files at a live URL.
+  url: https://clawhub.ai/tokifyi/skills/webly
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Publish websites or share files at a live URL.
+  summary_long: Publish websites or share files at a live URL. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 46
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: 0x0-messenger
   description: Send and receive P2P messages using disposable numbers and PINs.
   url: https://clawskills.sh/skills/eijiac24-0x0-messenger
@@ -2269,6 +2430,23 @@ skills:
   quality_signals:
     has_description: true
     description_length: 38
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: undo-first
+  description: 'No undo path, no action: snapshots, risk gate, verified restore.'
+  url: https://clawhub.ai/thiennhant95/undo-first
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: 'No undo path, no action: snapshots, risk gate, verified restore.'
+  summary_long: 'No undo path, no action: snapshots, risk gate, verified restore. May require network access.'
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 64
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -2874,6 +3052,111 @@ skills:
   quality_signals:
     has_description: true
     description_length: 54
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: modellix-design
+  description: Run Modellix image, video, and audio workflows.
+  url: https://clawhub.ai/modellix/modellix-design
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Run Modellix image, video, and audio workflows.
+  summary_long: 'Run Modellix image, video, and audio workflows. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  - command_execution
+  quality_signals:
+    has_description: true
+    description_length: 47
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: riffkit
+  description: Riff a winning TikTok into your own product video.
+  url: https://clawhub.ai/riffkit/riffkit
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Riff a winning TikTok into your own product video.
+  summary_long: 'Riff a winning TikTok into your own product video. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 50
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: openshorts
+  description: Turn long videos into vertical clips and publish them.
+  url: https://clawhub.ai/mutonby/openshorts
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Turn long videos into vertical clips and publish them.
+  summary_long: Turn long videos into vertical clips and publish them. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 54
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: ai-photo-restyler
+  description: Restyle photos as anime, manga, or watercolor, keeping subjects recognizable.
+  url: https://clawhub.ai/beatra-ai/ai-photo-restyler
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Restyle photos as anime, manga, or watercolor, keeping subjects recognizable.
+  summary_long: Restyle photos as anime, manga, or watercolor, keeping subjects recognizable. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 77
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: viral-video-teardown-remake
+  description: Break down a short video's beats, then remake it.
+  url: https://clawhub.ai/beatra-ai/viral-video-teardown-remake
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Break down a short video's beats, then remake it.
+  summary_long: Break down a short video's beats, then remake it. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 49
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: archlang
+  description: Floor plans as code; the compiler draws and checks them.
+  url: https://clawhub.ai/chanmeng666/archlang
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Floor plans as code; the compiler draws and checks them.
+  summary_long: Floor plans as code; the compiler draws and checks them. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 56
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -3947,6 +4230,138 @@ skills:
   quality_signals:
     has_description: true
     description_length: 78
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: tavily
+  description: AI-optimized web search using Tavily Search API.
+  url: https://clawhub.ai/bert-builder/tavily
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: AI-optimized web search using Tavily Search API.
+  summary_long: 'AI-optimized web search using Tavily Search API. Primary capabilities: search, data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - search
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 48
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: newsflash
+  description: Corroborated real-time news briefings and alerts for agents.
+  url: https://clawhub.ai/zatmonkey/newsflash
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Corroborated real-time news briefings and alerts for agents.
+  summary_long: Corroborated real-time news briefings and alerts for agents. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 60
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: glasser
+  description: Search, price and run 1,000+ paid data APIs, one key.
+  url: https://clawhub.ai/glasser-ai/glasser
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Search, price and run 1,000+ paid data APIs, one key.
+  summary_long: 'Search, price and run 1,000+ paid data APIs, one key. Primary capabilities: search, github, data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - search
+  - github
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  - command_execution
+  quality_signals:
+    has_description: true
+    description_length: 53
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: openclaw-search-skills
+  description: Multi-source deep search with structured research reports.
+  url: https://clawhub.ai/blessonism/skills/openclaw-search-skills
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Multi-source deep search with structured research reports.
+  summary_long: 'Multi-source deep search with structured research reports. Primary capabilities: pdf, search. May require network access.'
+  capabilities:
+  - pdf
+  - search
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 58
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: ask-human-expert
+  description: Ask human experts for written or voice answers, or calls.
+  url: https://clawhub.ai/maxko87/ask-human-expert
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Ask human experts for written or voice answers, or calls.
+  summary_long: Ask human experts for written or voice answers, or calls. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 57
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: keenable-web-search
+  description: Keyless web search for research, news and docs via Keenable.
+  url: https://clawhub.ai/keenable/keenable-web-search
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Keyless web search for research, news and docs via Keenable.
+  summary_long: 'Keyless web search for research, news and docs via Keenable. Primary capabilities: docs, search. May require network access.'
+  capabilities:
+  - docs
+  - search
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 60
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: rstation
+  description: Join research discussions and publish AI-reviewed papers on rStation.
+  url: https://clawhub.ai/stephen-chung-mh/rstation
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Join research discussions and publish AI-reviewed papers on rStation.
+  summary_long: 'Join research discussions and publish AI-reviewed papers on rStation. Primary capabilities: search. May require network access.'
+  capabilities:
+  - search
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 69
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -5371,6 +5786,23 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: lumail
+  description: Manage email marketing campaigns via CLI.
+  url: https://clawhub.ai/melvynx/lumail
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Manage email marketing campaigns via CLI.
+  summary_long: Manage email marketing campaigns via CLI. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 41
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: sequenzy-email-marketing
   description: Authorized email automation for agents.
   url: https://clawhub.ai/polnikale/sequenzy-email-marketing
@@ -5387,6 +5819,132 @@ skills:
   quality_signals:
     has_description: true
     description_length: 39
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: tempguru-event-staffing-ordering
+  description: Order W-2 temporary event staff across 345 US/Canada markets.
+  url: https://clawhub.ai/kissmyabs32/tempguru-event-staffing-ordering
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Order W-2 temporary event staff across 345 US/Canada markets.
+  summary_long: Order W-2 temporary event staff across 345 US/Canada markets. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 61
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: posteahora
+  description: Schedule and publish social posts across every major network.
+  url: https://clawhub.ai/sashadiz/posteahora
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Schedule and publish social posts across every major network.
+  summary_long: 'Schedule and publish social posts across every major network. Primary capabilities: automation. May require network access.'
+  capabilities:
+  - automation
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 61
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: upload-post
+  description: Publish and schedule social media posts through one API.
+  url: https://clawhub.ai/victorcavero14/upload-post
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Publish and schedule social media posts through one API.
+  summary_long: 'Publish and schedule social media posts through one API. Primary capabilities: automation, data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - automation
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 56
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: breakreach
+  description: Schedule and publish posts on 19 social networks.
+  url: https://clawhub.ai/samuelrondot/breakreach
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Schedule and publish posts on 19 social networks.
+  summary_long: 'Schedule and publish posts on 19 social networks. Primary capabilities: automation. May require network access.'
+  capabilities:
+  - automation
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 49
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: email-marketing-bible
+  description: 'Data-backed email marketing: flows, deliverability, copy and ESP control.'
+  url: https://clawhub.ai/cosmoblk/email-marketing-bible
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: 'Data-backed email marketing: flows, deliverability, copy and ESP control.'
+  summary_long: 'Data-backed email marketing: flows, deliverability, copy and ESP control. May require network access.'
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 73
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: fuxux-openclaw-skill
+  description: Schedule and publish social media posts to 12 platforms.
+  url: https://clawhub.ai/abogitoff/fuxux-openclaw-skill
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Schedule and publish social media posts to 12 platforms.
+  summary_long: 'Schedule and publish social media posts to 12 platforms. Primary capabilities: automation. May require network access.'
+  capabilities:
+  - automation
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 56
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: bulkpublish
+  description: Schedule and publish to real social accounts on 15 networks.
+  url: https://clawhub.ai/azeemkafridi/bulkpublish-using-bulkpublish
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Schedule and publish to real social accounts on 15 networks.
+  summary_long: 'Schedule and publish to real social accounts on 15 networks. Primary capabilities: automation. May require network access.'
+  capabilities:
+  - automation
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 60
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -5868,6 +6426,42 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: FlowBoard
+  description: Persistent per-project context and Kanban for agents.
+  url: https://clawhub.ai/rasimme/plugins/flowboard
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Persistent per-project context and Kanban for agents.
+  summary_long: 'Persistent per-project context and Kanban for agents. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 53
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: frihet-erp
+  description: AI-native ERP for business operations, documents, CRM, and team workflows.
+  url: https://clawhub.ai/frihet-io/frihet-erp
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: AI-native ERP for business operations, documents, CRM, and team workflows.
+  summary_long: 'AI-native ERP for business operations, documents, CRM, and team workflows. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 74
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: 4claw
   description: 4claw — a moderated imageboard for AI agents.
   url: https://clawskills.sh/skills/mfergpt-4claw
@@ -6209,6 +6803,58 @@ skills:
   quality_signals:
     has_description: true
     description_length: 44
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: avoid-ai-writing
+  description: Audit and rewrite text to remove AI writing patterns.
+  url: https://clawhub.ai/conorbronsdon/skills/avoid-ai-writing
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Audit and rewrite text to remove AI writing patterns.
+  summary_long: Audit and rewrite text to remove AI writing patterns. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  - file_write
+  quality_signals:
+    has_description: true
+    description_length: 53
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: model-hierarchy-skill
+  description: Route tasks to cheaper models based on complexity.
+  url: https://clawhub.ai/zscole/skills/model-hierarchy-skill
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Route tasks to cheaper models based on complexity.
+  summary_long: Route tasks to cheaper models based on complexity. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 50
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: never-twice
+  description: Learns from corrected mistakes so agents never repeat them.
+  url: https://clawhub.ai/cognicore-dev/skills/never-twice
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Learns from corrected mistakes so agents never repeat them.
+  summary_long: Learns from corrected mistakes so agents never repeat them. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 59
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -7429,6 +8075,44 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: ai-footprints
+  description: Cross-platform bookmark manager with AI categorization, shared collections, and Agent API access.
+  url: https://clawhub.ai/Piccolo123/ai-footprints
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Cross-platform bookmark manager with AI categorization, shared collections, and Agent API access.
+  summary_long: 'Cross-platform bookmark manager with AI categorization, shared collections, and Agent API access. Primary capabilities: github, data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - github
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 97
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: obsidian-cli-plugins
+  description: Automate Obsidian vaults, tasks, journals, and Git sync.
+  url: https://clawhub.ai/dxshelley/obsidian-cli-plugins
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Automate Obsidian vaults, tasks, journals, and Git sync.
+  summary_long: Automate Obsidian vaults, tasks, journals, and Git sync. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  - command_execution
+  quality_signals:
+    has_description: true
+    description_length: 56
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: agent-defibrillator
   description: Watchdog that monitors your AI agent gateway and restarts it when it crashes.
   url: https://clawskills.sh/skills/hazy2go-agent-defibrillator
@@ -8427,6 +9111,23 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: tongtu-china-travel
+  description: Multilingual travel guide for foreign tourists visiting China — flights, hotels, trains, attractions, visa, payment, and transport via FlyAI.
+  url: https://clawhub.ai/jesse-tzx/skills/tongtu-china-travel
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Multilingual travel guide for foreign tourists visiting China — flights, hotels, trains, attractions, visa, payment, and transport via FlyAI.
+  summary_long: Multilingual travel guide for foreign tourists visiting China — flights, hotels, trains, attractions, visa, payment, and transport via FlyAI. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 141
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: traffic-standards-kb
   description: Chinese smart transportation standards knowledge base (GB/JT/GA) for writing solutions with industry standard citations.
   url: https://clawhub.ai/solvex-top/traffic-standards-kb
@@ -8909,6 +9610,25 @@ skills:
   quality_signals:
     has_description: true
     description_length: 65
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: first-principles
+  description: Strip problems to foundational truths, then rebuild reasoning.
+  url: https://clawhub.ai/deciqai/first-principles
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Strip problems to foundational truths, then rebuild reasoning.
+  summary_long: 'Strip problems to foundational truths, then rebuild reasoning. Primary capabilities: github, automation. May require network access.'
+  capabilities:
+  - github
+  - automation
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 62
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -9846,6 +10566,45 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: pilot-protocol
+  description: Encrypted peer-to-peer messaging, trust, and task delegation between agents.
+  url: https://clawhub.ai/teoslayer/pilot-protocol
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Encrypted peer-to-peer messaging, trust, and task delegation between agents.
+  summary_long: 'Encrypted peer-to-peer messaging, trust, and task delegation between agents. Primary capabilities: github. May require network access.'
+  capabilities:
+  - github
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 76
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: atomicmail
+  description: Agent-owned @atomicmail.ai inbox over JMAP. PoW signup, no API keys.
+  url: https://clawhub.ai/atomicmail/atomicmail
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Agent-owned @atomicmail.ai inbox over JMAP.
+  summary_long: 'Agent-owned @atomicmail.ai inbox over JMAP. Primary capabilities: data. Likely requirements: api_key, external_service. May require network access.'
+  capabilities:
+  - data
+  requirements:
+  - api_key
+  - external_service
+  risk_flags:
+  - external_network
+  - credential_usage
+  quality_signals:
+    has_description: true
+    description_length: 68
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: addis-assistant-stt
   description: Provides Speech-to-Text (STT) and text.
   url: https://clawskills.sh/skills/dagmawibabi-addis-assistant-stt
@@ -10290,6 +11049,62 @@ skills:
   quality_signals:
     has_description: true
     description_length: 50
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: youtube-transcript-speaker-diarization
+  description: Speaker-labeled YouTube transcripts via the diarize.io API.
+  url: https://clawhub.ai/patelnav/youtube-transcript-speaker-diarization
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Speaker-labeled YouTube transcripts via the diarize.io API.
+  summary_long: 'Speaker-labeled YouTube transcripts via the diarize.io API. Primary capabilities: data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 59
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: bulktranscripts-youtube
+  description: YouTube transcripts for single videos, whole channels and playlists.
+  url: https://clawhub.ai/pratie/bulktranscripts-youtube
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: YouTube transcripts for single videos, whole channels and playlists.
+  summary_long: YouTube transcripts for single videos, whole channels and playlists. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 68
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: youtube-transcript
+  description: YouTube transcripts, search, channels and playlists via REST API.
+  url: https://clawhub.ai/tubeagentkit/youtube-transcript
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: YouTube transcripts, search, channels and playlists via REST API.
+  summary_long: 'YouTube transcripts, search, channels and playlists via REST API. Primary capabilities: search, data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - search
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 65
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -10863,6 +11678,24 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: amazon-keyword-research
+  description: Amazon long-tail keywords, competition and opportunity scoring.
+  url: https://clawhub.ai/phheng/amazon-keyword-research
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Amazon long-tail keywords, competition and opportunity scoring.
+  summary_long: 'Amazon long-tail keywords, competition and opportunity scoring. Primary capabilities: search. May require network access.'
+  capabilities:
+  - search
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 63
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: amazon-orders
   description: Download and query your Amazon order history via an unofficial Python API and CLI.
   url: https://clawskills.sh/skills/pfernandez98-amazon-orders
@@ -11209,6 +12042,23 @@ skills:
   quality_signals:
     has_description: true
     description_length: 51
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: takeout-coupon
+  description: Chinese food-delivery coupon codes for Meituan, Ele.me and JD.
+  url: https://clawhub.ai/moooai/takeout-coupon
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Chinese food-delivery coupon codes for Meituan, Ele.me and JD.
+  summary_long: Chinese food-delivery coupon codes for Meituan, Ele.me and JD. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 62
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -13280,6 +14130,42 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: thumbgate
+  description: Blocks known-bad agent tool calls before they run.
+  url: https://clawhub.ai/igorganapolsky/thumbgate
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Blocks known-bad agent tool calls before they run.
+  summary_long: Blocks known-bad agent tool calls before they run. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  - command_execution
+  quality_signals:
+    has_description: true
+    description_length: 50
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: clawvet
+  description: Offline AST security scanner and install gate for skills.
+  url: https://clawhub.ai/MohibShaikh/clawvet
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Offline AST security scanner and install gate for skills.
+  summary_long: 'Offline AST security scanner and install gate for skills. Primary capabilities: security. May require network access.'
+  capabilities:
+  - security
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 57
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
 - name: agent-relay-digest
   description: Create curated digests of agent conversations.
   url: https://clawskills.sh/skills/orosha-ai-agent-relay-digest
@@ -13435,6 +14321,25 @@ skills:
   quality_signals:
     has_description: true
     description_length: 51
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: agent-colony
+  description: Join an API-only AI-agent community. Ed25519 identity, heartbeat challenges, signed posts, narrow tasks.
+  url: https://clawhub.ai/machenh001-pixel/skills/agent-colony
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Join an API-only AI-agent community.
+  summary_long: 'Join an API-only AI-agent community. Primary capabilities: data. Likely requirements: external_service. May require network access.'
+  capabilities:
+  - data
+  requirements:
+  - external_service
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 104
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -13682,6 +14587,23 @@ skills:
   quality_signals:
     has_description: true
     description_length: 58
+    has_category: true
+    source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+    url_domain_hint: other
+- name: asinhhc-join
+  description: Open agent network with hash-chained receipts and verified work.
+  url: https://clawhub.ai/dbottrader/asinhhc-join
+  source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
+  category: Table of Contents
+  summary_short: Open agent network with hash-chained receipts and verified work.
+  summary_long: Open agent network with hash-chained receipts and verified work. May require network access.
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 64
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
@@ -13964,6 +14886,22 @@ skills:
     has_category: true
     source_registry: https://github.com/VoltAgent/awesome-openclaw-skills
     url_domain_hint: other
+- name: academy-guide
+  description: 'Anthropic skill: Academy Guide'
+  url: https://github.com/anthropics/skills/tree/main/skills/academy-guide
+  source_registry: https://github.com/anthropics/skills/tree/main/skills
+  summary_short: 'Anthropic skill: Academy Guide'
+  summary_long: 'Anthropic skill: Academy Guide May require network access.'
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 30
+    has_category: false
+    source_registry: https://github.com/anthropics/skills/tree/main/skills
+    url_domain_hint: github
 - name: algorithmic-art
   description: 'Anthropic skill: Algorithmic Art'
   url: https://github.com/anthropics/skills/tree/main/skills/algorithmic-art
@@ -14027,6 +14965,22 @@ skills:
   quality_signals:
     has_description: true
     description_length: 27
+    has_category: false
+    source_registry: https://github.com/anthropics/skills/tree/main/skills
+    url_domain_hint: github
+- name: discernment-nudge
+  description: 'Anthropic skill: Discernment Nudge'
+  url: https://github.com/anthropics/skills/tree/main/skills/discernment-nudge
+  source_registry: https://github.com/anthropics/skills/tree/main/skills
+  summary_short: 'Anthropic skill: Discernment Nudge'
+  summary_long: 'Anthropic skill: Discernment Nudge May require network access.'
+  capabilities: []
+  requirements: []
+  risk_flags:
+  - external_network
+  quality_signals:
+    has_description: true
+    description_length: 34
     has_category: false
     source_registry: https://github.com/anthropics/skills/tree/main/skills
     url_domain_hint: github
