@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "version": "4.95.2",
+  "source_commit": "c9b83ad06605f07bf4bd2819cef743151ff6b15a",
+  "baseline_tag": "v4.95.0",
+  "summary": "LocalSetup 4.95.2 restores offline routing recommendations after the previous catalog expired and refreshes the public skill discovery index.",
+  "highlights": [
+    {
+      "text": "Use the static routing selector again with a catalog reviewed against the official model, subagent and pricing documentation. The catalog is valid through January 9, 2027.",
+      "evidence": ["81d32d766338ef5168ba136b966cbd1784fb280d", "ls/docs/REPO_MAINTENANCE.md"]
+    },
+    {
+      "text": "Search an updated public discovery index with 846 entries from the two registered collections.",
+      "evidence": ["ls/docs/PUBLIC_SKILL_INDEX.yaml", "ls/docs/PUBLIC_SKILL_REGISTRY.urls"]
+    }
+  ],
+  "compatibility": [
+    "Routing recommendations keep their existing lane mappings. The refresh does not change active client configuration or imply model access on any account.",
+    "Discovery entries are public metadata. The refresh does not install or vet third-party skills."
+  ],
+  "update": [
+    "Use the standard LocalSetup install or update procedure in the quickstart to get the refreshed catalog and index."
+  ],
+  "verification": [
+    "The live selector returned a recommendation and all 73 focused routing and package-install tests passed. The index scrub checked descriptions; 21 stubs had no automatic fix and URL liveness was not checked.",
+    "Verify the release archive against its .sha256 checksum and .cdx.json SBOM sidecars, signed tag, and GitHub build provenance before adoption."
+  ]
+}

@@ -115,15 +115,14 @@ The guided installer explains the options, lets you select packages and supporte
 **Version:** 4.95.0<br>
 
 <!-- release-summary:start -->
-## What's new in 4.95.0
+## What's new in 4.95.2
 
-LocalSetup 4.95.0 makes managed terminal and agent processes easier to identify and documents how to verify abandoned session cleanup.
+LocalSetup 4.95.2 restores offline routing recommendations after the previous catalog expired and refreshes the public skill discovery index.
 
-- Show the parsed command or fixed worker role in Linux process listings for managed shell actions, native terminal helpers and isolated LSCli workers. Workers apply their own names after exec.
-- Let Docker or Podman choose the container name with the process-name create command's orchestrated option. Inspect the result by native container ID without injecting a fixed name or label.
-- Use the retained session handle and collector result to diagnose abandoned sessions. The guide distinguishes waiting for independent collection from confirmed endpoint removal.
+- Use the static routing selector again with a catalog reviewed against the official model, subagent and pricing documentation. The catalog is valid through January 9, 2027.
+- Search an updated public discovery index with 846 entries from the two registered collections.
 
-See the [4.95.0 release guide](ls/docs/releases/4.95.0.md) for compatibility, updating, and verification.
+See the [4.95.2 release guide](ls/docs/releases/4.95.2.md) for compatibility, updating, and verification.
 <!-- release-summary:end -->
 
 </details>
