@@ -105,6 +105,9 @@ matrix manifest. Update the review window, evidence access dates and canonical
 snapshot/manifest integrity anchors together; do not bypass stale rejection or
 renew dates without a source review. A catalog review does not change the active
 client model configuration or automatically add newly documented candidates.
+Use model-specific pages and a model-qualified family guide when the provider's
+unqualified overview moves to a newer family. Record changes to provider guidance
+in the evidence without treating them as changes to LocalSetup's reviewed lanes.
 
 ## Adaptive workers and engineering provenance
 

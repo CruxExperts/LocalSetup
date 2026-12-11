@@ -35,37 +35,37 @@ MAX_REQUEST_BYTES = 65_536
 
 # These anchors are intentionally in the isolated standard-library selector, not
 # in a mutable manifest.  A valid manifest digest cannot substitute for one.
-CANONICAL_MANIFEST_SHA256 = "db84e810c9bf8477ee33a650c6f211e8b462c506cbda187d74929848e4c1d37e"
+CANONICAL_MANIFEST_SHA256 = "2805d00de0e7058f2f58bc7f8e4ca96986219ad7dd0d49a6c0280a62e30b58ed"
 CANONICAL_MATRIX_SCHEMA_SHA256 = "1b4e6c04d72f7683e3808182e99c7e29530bf002e9246eff785870d6f3a3ff42"
-CANONICAL_SNAPSHOT_SHA256 = "e4449f25590c836da7c3b084987a9af6c9979cc05dca5c04e7fd69bad5ad42c4"
+CANONICAL_SNAPSHOT_SHA256 = "0e5494d4f11da82f639353318b9d7414a3e21701bf5d1c65caca65e24c8aa0fb"
 CANONICAL_REQUEST_SCHEMA_SHA256 = "f05f89d84b8a4617855cf51a23663e08709051b9020f6cfdf4d22ee46d0ed562"
 CANONICAL_RECEIPT_SCHEMA_SHA256 = "b9c8076f8af65af04e214d9729d21f2200e9b5f9397dab8a0943b95aa693f1f5"
 
 CANONICAL_EVIDENCE = (
-    ("api-family-gpt-6", "https://developers.openai.com/api/docs/guides/latest-model", "2026-11-02", "api_family"),
-    ("model-gpt-6-astra", "https://developers.openai.com/api/docs/models/gpt-6-astra", "2026-11-02", "model_version"),
-    ("model-gpt-6.1-sol", "https://developers.openai.com/api/docs/models/gpt-6.1-sol", "2026-11-02", "model_version"),
-    ("model-gpt-6-luna", "https://developers.openai.com/api/docs/models/gpt-6-luna", "2026-11-02", "model_version"),
-    ("client-codex-subagents", "https://learn.chatgpt.com/docs/agent-configuration/subagents", "2026-11-02", "client_product"),
-    ("accounting-api-pricing-standard-short-context", "https://developers.openai.com/api/docs/pricing", "2026-11-02", "accounting"),
-    ("accounting-codex-token-rate-card", "https://learn.chatgpt.com/docs/pricing", "2026-11-02", "accounting"),
+    ("api-family-gpt-6", "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra", "2026-12-10", "api_family"),
+    ("model-gpt-6-astra", "https://developers.openai.com/api/docs/models/gpt-6-astra", "2026-12-10", "model_version"),
+    ("model-gpt-6.1-sol", "https://developers.openai.com/api/docs/models/gpt-6.1-sol", "2026-12-10", "model_version"),
+    ("model-gpt-6-luna", "https://developers.openai.com/api/docs/models/gpt-6-luna", "2026-12-10", "model_version"),
+    ("client-codex-subagents", "https://learn.chatgpt.com/docs/agent-configuration/subagents", "2026-12-10", "client_product"),
+    ("accounting-api-pricing-standard-short-context", "https://developers.openai.com/api/docs/pricing", "2026-12-10", "accounting"),
+    ("accounting-codex-token-rate-card", "https://learn.chatgpt.com/docs/pricing", "2026-12-10", "accounting"),
 )
 
 CANONICAL_FACT_PAYLOADS: dict[str, dict[str, Any]] = {
     "model-gpt-6-astra": {
         "record_kind": "model",
         "model_id": "gpt-6-astra",
-        "facts": {"page_label": "Default", "description": "Most capable model for the most demanding work."},
+        "facts": {"default_snapshot": "gpt-6-astra", "description": "A reasoning model for complex coding and professional work."},
     },
     "model-gpt-6.1-sol": {
         "record_kind": "model",
         "model_id": "gpt-6.1-sol",
-        "facts": {"page_label": "Default", "description": "Near-Astra performance for complex work at a lower cost."},
+        "facts": {"default_snapshot": "gpt-6.1-sol", "description": "Near-Astra performance for complex work at a lower cost."},
     },
     "model-gpt-6-luna": {
         "record_kind": "model",
         "model_id": "gpt-6-luna",
-        "facts": {"page_label": "Default", "description": "Most efficient model for focused, high-volume tasks."},
+        "facts": {"default_snapshot": "gpt-6-luna", "description": "Our most efficient model for focused, high-volume tasks."},
     },
     "api-family-gpt-6": {
         "record_kind": "scoped",
@@ -90,7 +90,7 @@ CANONICAL_FACT_PAYLOADS: dict[str, dict[str, Any]] = {
         "record_id": "codex-client-subagent-defaults",
         "scope": "client_product",
         "facts": {
-            "recommended_models": ["gpt-6.1-sol", "gpt-6-luna"],
+            "recommended_models": ["gpt-6.2-sol", "gpt-6-luna"],
             "documented_subagent_defaults": {
                 "agents_enabled": True,
                 "max_concurrent_threads_per_session": "client_selected_when_unset",
