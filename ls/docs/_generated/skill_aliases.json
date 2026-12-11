@@ -286,13 +286,13 @@
     "artifact_path": "ls/docs/_generated/skill_aliases.json",
     "artifact_sha256": "2bf995ed1b1425296a6b5576e4dcfe07508f1cb7db7672efb0a871cf32495291",
     "emitter": "generate-docs",
-    "framework_version": "4.95.0",
+    "framework_version": "4.95.2",
     "schema_version": 1,
-    "source_commit": "053e2adfd14aa5ac578f8892d56742ffdf276cc8",
-    "source_dirty": false,
-    "source_provenance_hash": "b9cbd08445cc71ed901ae75b78dca8ab06df1ace036622d2a98195311bbb0734",
-    "source_root_id": "3ce6f31e433e8f0bdc738629288d8fe86557f58bb494edbb72de812af39c8c50",
+    "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+    "source_dirty": true,
+    "source_provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
+    "source_root_id": "c7ff9611b645269574a5fb7826643be379821114fa87c3e852c30104620a944d",
     "source_tag": null,
-    "source_tree_sha": "503eb92eb195b97f2aff314298b37547988370c2"
+    "source_tree_sha": "de41fbd37421aee6adf13db5013c71d022677a2b"
   }
 }

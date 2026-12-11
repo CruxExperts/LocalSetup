@@ -1,10 +1,10 @@
 ---
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: b9cbd08445cc71ed901ae75b78dca8ab06df1ace036622d2a98195311bbb0734
+  source_provenance_hash: fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839
   emitter: generate-docs
-framework_version: 4.95.0
-source_commit: 053e2adfd14aa5ac578f8892d56742ffdf276cc8
+framework_version: 4.95.2
+source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
 artifact_sha256: 44e7bb240432022bc06163f16ca8b8ca2cec7990dbb558bc05a410979a3d0814
 ---
 # Plugin Packs

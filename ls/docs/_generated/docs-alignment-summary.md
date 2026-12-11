@@ -4,11 +4,11 @@ version: 4.95
 owner_package: docs-align
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: b9cbd08445cc71ed901ae75b78dca8ab06df1ace036622d2a98195311bbb0734
+  source_provenance_hash: fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839
   emitter: docs-align
-framework_version: 4.95.0
-source_commit: 053e2adfd14aa5ac578f8892d56742ffdf276cc8
-artifact_sha256: 593c9f3dbc9afe7cce610090aee0d410173538a003f9c5dcbe74e8983e112b41
+framework_version: 4.95.2
+source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
+artifact_sha256: 5e1286b29657b72b4ea44a5edffeb5e7eaf1bf75686f7503a4a63c7931625e8b
 ---
 # Documentation Alignment Summary
 
@@ -16,8 +16,8 @@ This page is generated from repository inventory, source-truth manifests, asset 
 
 | Signal | Value |
 |---|---:|
-| Version | `4.95.0` |
-| Documentation files inventoried | 579 |
+| Version | `4.95.2` |
+| Documentation files inventoried | 580 |
 | Immutable upstream documents | 64 |
 | Shipped skills | 115 |
 | Workflow packages | 22 |
