@@ -3,10 +3,10 @@
     {
       "artifact_sha256": "bed10d1fb964d318474266896970cea6e9b9e284e8c012e81f01fd584439af2c",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "assets/README.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -23,12 +23,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "0ba30f083e6a491e8901d775c0ea583d357ee5963da575f7c2399a2e9463f042",
+      "artifact_sha256": "19b7789c00b1e2b196144642afe7f2eafc337425878e3452150ed905a0a652c4",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/SKILLS.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -45,12 +45,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "55b3e966bf92197f7cb840f6b666011f745d7f40be0ea47c8553943c92bbde83",
+      "artifact_sha256": "faa046a92108e65b485806bd0ad904b1c7b17f2c07a1efcf9a4f128401ebbe03",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/WORKFLOW_QUICK_REF.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -67,12 +67,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "d8cb7f6ea32cda51f29ceefab6b0f0befe1db3511fe371dfffb2e7c24089991b",
+      "artifact_sha256": "6e1eea0f8861d900987c4a1abddaa61303e6f1397a5fc4cfd93652a6b39b1c21",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/WORKFLOW_REGISTRY.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -89,12 +89,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "38a66f10f87c8762d05c37168a2df92cd36d90cedf4a94dcd1975e91f51530df",
+      "artifact_sha256": "af29d0e77ace8904d300d97b540b1ca1e6b46e05a404bbfbb0a18326509e5691",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/docs-alignment-summary.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -111,12 +111,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "15c7aed3803786cf3fcbe60c889051ba4d7bd44204e1bd97816a8375ac020347",
+      "artifact_sha256": "8a36d2f096772b070ba0c7b72d2a2b553cfad19acb37e84ceaab2ed9f9185287",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/docs-asset-manifest.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -133,12 +133,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "112a67bd1665ae588bbf7bcf93f67d049db15517089f0f7735c199f6d3e57d81",
+      "artifact_sha256": "646c266779333478e62de86d00412061fff77624a7e14927e68f7acb1705170d",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/docs-audit-result.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -155,12 +155,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "ca9d1cea746b48412878cd8b0549543d99032322f0e65c093501f7edc73cd09a",
+      "artifact_sha256": "af295117bc68437f3a606a29c8ee9c01cd4e4b1597610a206797965a032e75d5",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/docs-inventory.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -177,12 +177,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "1c4ce08e6b36e58fcd994e54bc78241b554768ce97da24734bcf971d5e682945",
+      "artifact_sha256": "d9126b1637adfb94dfa84b8b96d0ffe19f49653addb5bb5a40338d5524276100",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/docs-truth-map.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -199,12 +199,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "58a81745ad0838eec9825df3d9fcab7014dbea8cfadd26399a69e1efcbd6ea51",
+      "artifact_sha256": "9494c3408162f749a921dfd99ae27e4933c4fcc66c61436c6c48aaa0b9ec8d50",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/facts.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -221,12 +221,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "e45f51c07a9253cf99eca455d88b307d58f65bfa677b270624bc6de1c1c0aa36",
+      "artifact_sha256": "47b283157a9e73ea2c3dc7663e61019e7b854191cb4ec0b539f3e23ec8ca49e8",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/implementation-file-map.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -243,12 +243,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "2b0426e6d97f7953f773be6a92ba47134a3a2a7144ace5c4353ce4cc05d6a58f",
+      "artifact_sha256": "d22641f7d72f8fbeb1ae0ec947d952266bd40e844a57e82a00c1a5339f17590d",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/platform-adapters.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -265,12 +265,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "32041a0b63ee3fbd83246a5fb339f8f04a55d6946de5fe4445b660fd1e3d7a69",
+      "artifact_sha256": "1824b7b3cb22926c49ff93ff09e46c8d8377c186cd49b55dc5d832e79fc95492",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/plugin-packs.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -287,12 +287,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "f54388b523e09c7ad400ddaea842e0939241ad1b4de23e5139b0a9b2a92442bf",
+      "artifact_sha256": "efe76aff9c26d68c2a177134e6df5b729db511664d73f2608cb4327e95b62dab",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/plugin-packs.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -309,12 +309,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "3f20705bb46719d913c023eae94885a0b2ca3999f8b2d0c17b180565e23fc257",
+      "artifact_sha256": "0abbd34782f800919339cf6d05ff6c87d75a222d98ff046b7bac10fa60b49ac6",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/skill-packs.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -331,12 +331,12 @@
       "type": "markdown"
     },
     {
-      "artifact_sha256": "eed46f91c377a70e01192b08be37d8bfcfa62b8a0195228ea50c2c0525098c44",
+      "artifact_sha256": "e1e0853722eba2915290e0e804029551927a49a3cf14a6026951081671f0e617",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/skill-taxonomy.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -353,12 +353,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "c0a56e8fcc5d5683f1470290ef8251c463446ea418a00987f28859cc1d0392f7",
+      "artifact_sha256": "8ddfcfe2fe4de48596f892d7a36640c36d05179371bbbb0e72fd70e6411948a6",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/skill_aliases.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -375,12 +375,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "077204afa809343715473b698a716ebe55aaa385cee7d98fa3b8fd77e001abf0",
+      "artifact_sha256": "e9344e540897ad7e59f93c75ac1dbe3d8cb8dbac9999804d30cfb67d5c7fd642",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/_generated/workflow-catalog.json",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -397,12 +397,12 @@
       "type": "json"
     },
     {
-      "artifact_sha256": "3d6d59a44d9f4635e1c4da854d77ea563d7b475d979214fd8978046873790b54",
+      "artifact_sha256": "0312e662187674a960931e6b83dc63a442297128dd6f91b52e2cecc2b4fd2ffd",
       "emitter": "generate-docs",
-      "framework_version": "4.95.2",
+      "framework_version": "4.96.0",
       "path": "ls/docs/migration/skill-alias-map.md",
-      "provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-      "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+      "provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+      "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
       "source_inputs": [
         "VERSION",
         "ls/skills",
@@ -421,16 +421,16 @@
   ],
   "provenance": {
     "artifact_path": "ls/docs/_generated/artifact-registry.json",
-    "artifact_sha256": "38caad780082f4ce66b8eb0567cb8e29f57341e75416cc57ed4996d3479b7909",
+    "artifact_sha256": "17e95f2c48d9aa7d0ecf391eea18d7f34bc4f1358a05fd38dea8d7351ae3b8a0",
     "emitter": "generate-docs",
-    "framework_version": "4.95.2",
+    "framework_version": "4.96.0",
     "schema_version": 1,
-    "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+    "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
     "source_dirty": true,
-    "source_provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-    "source_root_id": "c7ff9611b645269574a5fb7826643be379821114fa87c3e852c30104620a944d",
+    "source_provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+    "source_root_id": "6a292fc6f2d9d46bc6f7c934bdcb740d4d6a06301c4458a5068c658a436e28cb",
     "source_tag": null,
-    "source_tree_sha": "de41fbd37421aee6adf13db5013c71d022677a2b"
+    "source_tree_sha": "177896058e2c13c4817df72af0fb1b9193e32fb4"
   },
   "schema_version": 1
 }

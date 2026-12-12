@@ -1,14 +1,14 @@
 ---
 status: ACTIVE
-version: 4.95
+version: 4.96
 owner_package: generate-docs
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839
+  source_provenance_hash: ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056
   emitter: generate-docs
-framework_version: 4.95.2
-source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
-artifact_sha256: e0246c931d477715e3c7f42be9cbd63f269097dd418c5768aa6162ef9ac8f176
+framework_version: 4.96.0
+source_commit: 81d55eae3af5f24c67cd1c0ec7949b44319f39b9
+artifact_sha256: f9d7d01666ec589a2a4e53650ebfc3fba0a6e08b72f5c15c74e4fea97f3c6184
 ---
 # Shipped skills catalog
 

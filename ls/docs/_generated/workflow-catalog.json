@@ -4,14 +4,14 @@
     "artifact_path": "ls/docs/_generated/workflow-catalog.json",
     "artifact_sha256": "38fa19095aa48cbf9bef58a72f97647ca0ef99313505e77595f353878f237d83",
     "emitter": "generate-docs",
-    "framework_version": "4.95.2",
+    "framework_version": "4.96.0",
     "schema_version": 1,
-    "source_commit": "261dd505f48b8fb7de857afd25e1c1d529abf96a",
+    "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
     "source_dirty": true,
-    "source_provenance_hash": "fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839",
-    "source_root_id": "c7ff9611b645269574a5fb7826643be379821114fa87c3e852c30104620a944d",
+    "source_provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
+    "source_root_id": "6a292fc6f2d9d46bc6f7c934bdcb740d4d6a06301c4458a5068c658a436e28cb",
     "source_tag": null,
-    "source_tree_sha": "de41fbd37421aee6adf13db5013c71d022677a2b"
+    "source_tree_sha": "177896058e2c13c4817df72af0fb1b9193e32fb4"
   },
   "workflows": [
     {

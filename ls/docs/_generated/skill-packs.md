@@ -1,10 +1,10 @@
 ---
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839
+  source_provenance_hash: ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056
   emitter: generate-docs
-framework_version: 4.95.2
-source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
+framework_version: 4.96.0
+source_commit: 81d55eae3af5f24c67cd1c0ec7949b44319f39b9
 artifact_sha256: 0bf1191b3a9465a633ecae0b6653a9a50bfb9f1b65e6219f09303ffc3301a2c9
 ---
 # Skill And Workflow Packs

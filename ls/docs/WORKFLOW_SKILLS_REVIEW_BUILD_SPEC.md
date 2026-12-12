@@ -1,6 +1,6 @@
 ---
 status: DEPRECATED
-version: 4.95
+version: 4.96
 ---
 
 # Workflow Skills Review Build Spec

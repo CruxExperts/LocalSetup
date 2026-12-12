@@ -1,14 +1,14 @@
 ---
 status: ACTIVE
-version: 4.95
+version: 4.96
 owner_package: generate-docs
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: fe7ffb0e7ad78e95059ed1b3c04a2f579b01b6ff6728fc913dbb8095d98b5839
+  source_provenance_hash: ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056
   emitter: generate-docs
-framework_version: 4.95.2
-source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
-artifact_sha256: 8b02c76c4e26627c6e80e963b03377f6e6b76ade238ae3ea9bcc858956e39f60
+framework_version: 4.96.0
+source_commit: 81d55eae3af5f24c67cd1c0ec7949b44319f39b9
+artifact_sha256: 4e829250e03f4b02091605e1cafe5fe5c018cd9ed730b6683b1f3f6f5f5c1827
 ---
 # Workflow and module registry (LocalSetup)
 
