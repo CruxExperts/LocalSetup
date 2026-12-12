@@ -115,14 +115,15 @@ The guided installer explains the options, lets you select packages and supporte
 **Version:** 4.95.2<br>
 
 <!-- release-summary:start -->
-## What's new in 4.95.2
+## What's new in 4.96.0
 
-LocalSetup 4.95.2 restores offline routing recommendations after the previous catalog expired and refreshes the public skill discovery index.
+LocalSetup 4.96.0 speeds up skill and workflow selection and simplifies skill discovery.
 
-- Use the static routing selector again with a catalog reviewed against the official model, subagent and pricing documentation. The catalog is valid through January 9, 2027.
-- Search an updated public discovery index with 846 entries from the two registered collections.
+- Mixed skill selection took 150 ms, down from 1,106 ms in the same local benchmark. A selection reads each catalog input once and sees source edits on the next operation.
+- Use an available skill for a clear match without a separate selection prompt. Search by published alias, class, or tag and request public discovery when useful.
+- Project recommendations skip dependency and private state folders. Migration scans skip root build output and private maintenance backups while still checking authored documentation.
 
-See the [4.95.2 release guide](ls/docs/releases/4.95.2.md) for compatibility, updating, and verification.
+See the [4.96.0 release guide](ls/docs/releases/4.96.0.md) for compatibility, updating, and verification.
 <!-- release-summary:end -->
 
 </details>

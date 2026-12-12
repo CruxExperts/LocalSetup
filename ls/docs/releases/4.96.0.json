@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "4.96.0",
+  "source_commit": "7647f78bb33064a479e1b0d18119176285440320",
+  "baseline_tag": "v4.95.2",
+  "summary": "LocalSetup 4.96.0 speeds up skill and workflow selection and simplifies skill discovery.",
+  "highlights": [
+    {"text": "Mixed skill selection took 150 ms, down from 1,106 ms in the same local benchmark. A selection reads each catalog input once and sees source edits on the next operation.", "evidence": ["ls/core/selection.py"]},
+    {"text": "Use an available skill for a clear match without a separate selection prompt. Search by published alias, class, or tag and request public discovery when useful.", "evidence": ["ls/docs/TASK_SKILL_MATCHING.md"]},
+    {"text": "Project recommendations skip dependency and private state folders. Migration scans skip root build output and private maintenance backups while still checking authored documentation.", "evidence": ["ls/docs/migration/overview.md"]}
+  ],
+  "compatibility": [
+    "All shipped skills, workflows and published selectors remain available. Static lane routing is opt-in. Compact-worker qualification follows the active client configuration and still requires a native tool round trip.",
+    "Repository and personal skills retain their ownership. The existing adapter modes and Hermes portable-copy requirement continue to apply."
+  ],
+  "update": ["Use the standard LocalSetup update procedure. Select the experimental pack explicitly if you use the static lane selector."],
+  "verification": [
+    "Package validation covered 115 skills and 22 workflows. Linux dry runs covered 20 registered clients. The full local suite recorded 6,145 passes and three skips. The single strict branding failure passed after correction along with the other 17 affected tests.",
+    "Verify the signed tag, build provenance, archive .sha256 checksum, and .cdx.json SBOM before adoption."
+  ]
+}
