@@ -2,7 +2,7 @@
 name: ls-localsetup-framework-changes
 description: "Pre-task workflow, certainty assessment, context load, document status, testing, Git checkpoints, document maintenance. Use for framework modifications, PRDs, or any task that must follow checklist and checkpoints."
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Framework Compliance
@@ -26,7 +26,7 @@ Before changing files:
 
 ## Current Sources Of Truth
 
-Use active active sources only:
+Use active sources only.
 
 - Owning skills and workflow packages for operational behavior. Public docs carry `owner_skill` or `owner_package` frontmatter so agents know what to load.
 - `ls/docs/AGENTIC_DESIGN_INDEX.md` for agent-facing design and workflow doc navigation.
@@ -38,7 +38,7 @@ Use active active sources only:
 - `ls/config/platforms.yaml` and `ls/docs/PLATFORM_REGISTRY.md` for supported platform paths.
 - `ls/config/pack.yaml` for pack membership and `extensions.skill_taxonomy`; generated catalogs must not invent their own classification.
 
-Do not reference removed removed draft helper files or indexes. In particular, do not call missing rule-enforcer or document-maintenance shell helpers, and do not rely on non-existent YAML document/rule indexes.
+Use the registered checks below. Retired rule-enforcer and document-maintenance shell helpers and draft YAML indexes are unavailable.
 
 ## Document Status Check
 

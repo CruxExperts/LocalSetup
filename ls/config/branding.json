@@ -2,6 +2,22 @@
   "schema_version": 1,
   "exceptions": [
     {
+      "path": "ls/tests/test_install_flow_migration_repair_a.py",
+      "line_sha256": "dbc4e5f541cdad73ae90f9a38fe38a5451d605cd9e232cc3529b3aa0ec20d9e8",
+      "token": "localsetup",
+      "count": 1,
+      "kind": "compatibility_identifier",
+      "reason": "The migration fixture must contain a legacy package name in both source and ignored output to test scan boundaries."
+    },
+    {
+      "path": "ls/tests/test_workflow_manifests.py",
+      "line_sha256": "f4c1ef3b05fc72ffce81cd54e290e16a36081e4bcef4ef608533519ce10510e5",
+      "token": "localsetup",
+      "count": 1,
+      "kind": "compatibility_identifier",
+      "reason": "The search fixture exercises the exact published legacy alias with a framework origin qualifier."
+    },
+    {
       "path": "ls/tests/context_filter_sdk_fixture.py",
       "line_sha256": "0acba0d37b14919bdda34221b5cee6792427814ea0331f7aa6ec1c895c2b19eb",
       "token": "lscli",
@@ -1811,7 +1827,7 @@
     },
     {
       "path": "ls/docs/_generated/plugin-packs.md",
-      "line_sha256": "52b7de9ea9cd8af8dfa4a8217ee5a03403a0b45a7b9a922f8335e3fccc6d3479",
+      "line_sha256": "78d9f4e3dca63e58446bc7bf32806aa07848851bd512d0856dc56a4f65c75452",
       "token": "localsetup",
       "count": 1,
       "kind": "compatibility_identifier",
@@ -4627,7 +4643,7 @@
     },
     {
       "path": "ls/docs/WORKFLOW_QUICK_REF.md",
-      "line_sha256": "30dd42a0b41c4a19c930649bb6e4840a3c0a838f4268b332f0ce4349147cd6dd",
+      "line_sha256": "82053be4e93440f946c016ff6c7b1ed622f947ccc6647361b05a343c83673810",
       "token": "lscli",
       "count": 2,
       "kind": "compatibility_identifier",
@@ -4643,7 +4659,7 @@
     },
     {
       "path": "ls/docs/WORKFLOW_REGISTRY.md",
-      "line_sha256": "ea6c81eb3b1a62fb8ab75e648304008bcb50d8124c3a5cb97a7d9c435e1614d9",
+      "line_sha256": "27d3f89f00bbaf21bc1a4fe5e7762d20fa55013ecb3715206411e862c98e8dc8",
       "token": "lscli",
       "count": 2,
       "kind": "compatibility_identifier",

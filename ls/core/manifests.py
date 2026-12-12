@@ -93,6 +93,7 @@ def load_pack_config(repo_root: Path) -> PackConfig:
         public_paths=public_paths,
         private_paths=private_paths,
         skill_taxonomy=skill_taxonomy,
+        alias_policy=data.get("alias_policy", {}),
     )
 
 

@@ -154,8 +154,7 @@ def _declared_names(repo_root: Path, kind: str) -> set[str] | None:
             path.parent.name
             for path in (repo_root / "ls" / "workflows").glob("*/workflow.yaml")
         }
-    # R00 preserves resource nodes as typed ledger obligations. R01 will add
-    # the package-bundled resource source manifest and materializer.
+    # Resource manifests are verified against the selected owning skill during closure.
     return None
 
 
@@ -215,8 +214,9 @@ def load_dependency_ledger(
     node_ids = [node.node_id for node in nodes]
     if len(node_ids) != len(set(node_ids)):
         raise DependencyLedgerError("dependency ledger contains duplicate node IDs")
+    declarations = {kind: _declared_names(repo_root, kind) for kind in sorted({node.kind for node in nodes})}
     for node in nodes:
-        declared = _declared_names(repo_root, node.kind)
+        declared = declarations[node.kind]
         if declared is not None and node.name not in declared:
             raise DependencyLedgerError("dependency ledger node is not declared")
 

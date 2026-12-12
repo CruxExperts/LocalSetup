@@ -2,7 +2,7 @@
   "count": 22,
   "provenance": {
     "artifact_path": "ls/docs/_generated/workflow-catalog.json",
-    "artifact_sha256": "cd2cc9b9839c125e628c3ca25400b8778aac4fc8885bcbe79fd370d6da958c28",
+    "artifact_sha256": "38fa19095aa48cbf9bef58a72f97647ca0ef99313505e77595f353878f237d83",
     "emitter": "generate-docs",
     "framework_version": "4.95.2",
     "schema_version": 1,
@@ -167,7 +167,6 @@
         "ls/docs/WORKFLOW_STANDARD.md"
       ],
       "required_skills": [
-        "ls-agent-capability-routing",
         "ls-task-skill-matcher"
       ],
       "required_tools": [],

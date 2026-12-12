@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
 from pathlib import Path
 import shutil
 import re
@@ -16,6 +17,9 @@ from .provenance import build_package_marker, is_managed_package, managed_marker
 DEFAULT_SCAN_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".toml", ".txt", ".sh", ".py", ".ps1"}
 SKIP_DIRS = {".git", ".git-state-snapshots", ".venv", "__pycache__", "node_modules"}
 RUNTIME_SKIP_PREFIXES = {
+    (".localsetup-maint",),
+    ("build",),
+    ("dist",),
     (".codex", "runs"),
     (".agents", "state"),
     ("state", "codex-heartbeat"),
@@ -56,6 +60,8 @@ def _legacy_reference_category(rel: Path) -> str:
 def _line_has_legacy_skill_reference(line: str, legacy_skill_names: set[str]) -> bool:
     """Match legacy package names without treating asset filenames as packages."""
     for name in legacy_skill_names:
+        if name not in line:
+            continue
         for match in re.finditer(re.escape(name), line):
             previous_char = line[match.start() - 1 : match.start()] if match.start() else ""
             if previous_char and (previous_char.isalnum() or previous_char == "-"):
@@ -73,6 +79,24 @@ def _line_has_legacy_skill_reference(line: str, legacy_skill_names: set[str]) ->
     return False
 
 
+def _source_files(repo_root: Path) -> Iterator[Path]:
+    """Prune ignored trees before traversal. Only root build outputs are excluded."""
+    for directory, children, files in repo_root.walk():
+        parent = directory.relative_to(repo_root)
+        children[:] = [
+            name for name in children
+            if name not in SKIP_DIRS and not name.startswith(".venv-")
+            and not _is_runtime_skip_path(parent / name)
+            and (parent / name).parts not in {("ls", "skills"), ("ls", "tests")}
+        ]
+        for name in files:
+            path = directory / name
+            if path.suffix.lower() not in DEFAULT_SCAN_SUFFIXES or _is_runtime_skip_path(parent / name):
+                continue
+            if not path.is_symlink() and path.is_file():
+                yield path
+
+
 def scan_legacy_references(
     repo_root: Path,
     needle: str = "localsetup-",
@@ -83,19 +107,11 @@ def scan_legacy_references(
     legacy_skill_names = set(collect_skill_aliases(repo_root / "ls" / "skills"))
     if needle == "localsetup-":
         legacy_skill_names = {name for name in legacy_skill_names if name.startswith(needle)}
-    for path in sorted(repo_root.rglob("*")):
-        if not path.is_file():
-            continue
-        if any(part in SKIP_DIRS for part in path.parts):
-            continue
-        if path.suffix.lower() not in DEFAULT_SCAN_SUFFIXES:
-            continue
+    for path in sorted(_source_files(repo_root)):
         rel = path.relative_to(repo_root)
-        if _is_runtime_skip_path(rel):
-            continue
-        if rel.parts[:2] == ("ls", "skills"):
-            continue
-        if rel.parts[:2] == ("ls", "tests"):
+        category = _legacy_reference_category(rel)
+        actionable = category == "actionable"
+        if not include_expected and not actionable:
             continue
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
@@ -104,10 +120,6 @@ def scan_legacy_references(
         for line_no, line in enumerate(lines, start=1):
             if needle in line:
                 if legacy_skill_names and not _line_has_legacy_skill_reference(line, legacy_skill_names):
-                    continue
-                category = _legacy_reference_category(rel)
-                actionable = category == "actionable"
-                if not include_expected and not actionable:
                     continue
                 findings.append(
                     {

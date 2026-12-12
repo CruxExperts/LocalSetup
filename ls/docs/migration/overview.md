@@ -64,8 +64,10 @@ the user's global library.
 
 ## Packs And Migration
 
-The pack contract lives in `ls/config/pack.yaml`. The default install
-uses `core`; optional packs can be requested with `--packs`.
+The pack contract lives in `ls/config/pack.yaml`. A fresh install without
+selectors uses the `normal` global baseline. An explicitly selected repository
+adapter defaults to `core` when it has no other selection. Use `--packs` to
+choose specific packs.
 
 Pack entries can select both skills and workflow packages. Workflow packages are listed under `workflow_packs` and may auto-include required capability skills through their `workflow.yaml` manifests.
 
@@ -73,7 +75,11 @@ Migration scanning reports remaining actionable `localsetup-*` references outsid
 the source skill corpus so maintainers can decide whether each reference should
 stay as historical documentation or move to the current `ls-*` name. Use
 `localsetup scan-migration --include-expected` when auditing intentional
-compatibility surfaces and private backup snapshots.
+compatibility surfaces and snapshots under `.localsetup/backups/`.
+
+The scanner skips private maintenance state, the root `build/` and `dist/`
+outputs, virtual environments, dependencies and symbolic links. Authored
+paths such as `docs/build/` remain in scope. Scanning never changes a file.
 
 In the source-only active tree, expected remaining scan findings are limited to
 generated alias metadata, the skill alias map, and ignored private backups.

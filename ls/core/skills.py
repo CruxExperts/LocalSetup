@@ -9,7 +9,8 @@ import yaml
 
 from .aliases import legacy_skill_name, skill_alias
 from .manifests import load_pack_config
-from .schema import validate_json_schema
+from .models import PackConfig
+from .schema import schema_checker
 
 ALLOWED_SKILL_TAXONOMY_CLASSES = {
     "core",
@@ -36,14 +37,19 @@ class SkillInfo:
     owner_scope: str
 
 
-def parse_skill_frontmatter(skill_md: Path) -> dict:
-    text = skill_md.read_text(encoding="utf-8")
+def skill_header(text: str) -> str | None:
+    """Extract a complete YAML header from text with normalized line endings."""
     if not text.startswith("---\n"):
-        return {}
-    end = text.find("\n---\n", 4)
-    if end == -1:
-        return {}
-    data = yaml.safe_load(text[4:end])
+        return None
+    end = text.find("\n---\n", 3)
+    if end < 0 and text.endswith("\n---"):
+        end = len(text) - 4
+    return text[4:end] if end >= 4 else None
+
+
+def parse_skill_frontmatter(skill_md: Path) -> dict:
+    header = skill_header(skill_md.read_text(encoding="utf-8"))
+    data = yaml.safe_load(header) if header is not None else None
     return data if isinstance(data, dict) else {}
 
 
@@ -242,7 +248,10 @@ def candidate_skill_proposal_markdown(payload: dict[str, Any]) -> str:
 
 
 def selected_pack_names(repo_root: Path, requested_packs: list[str] | None) -> list[str]:
-    pack = load_pack_config(repo_root)
+    return validated_pack_names(load_pack_config(repo_root), requested_packs)
+
+
+def validated_pack_names(pack: PackConfig, requested_packs: list[str] | None) -> list[str]:
     names = requested_packs if requested_packs is not None else ["core"]
     unknown = [name for name in names if name not in pack.packs]
     if unknown:
@@ -252,13 +261,15 @@ def selected_pack_names(repo_root: Path, requested_packs: list[str] | None) -> l
 
 def selected_skill_names(repo_root: Path, requested_packs: list[str] | None) -> list[str]:
     pack = load_pack_config(repo_root)
-    names = selected_pack_names(repo_root, requested_packs)
+    names = validated_pack_names(pack, requested_packs)
     selected: list[str] = []
     for pack_name in names:
         selected.extend(pack.packs.get(pack_name, []))
-    from .workflows import required_skills_for_workflows, selected_workflow_names
+    from .workflows import load_workflow_catalog, workflow_requirements, workflows_in_packs
 
-    selected.extend(required_skills_for_workflows(repo_root, selected_workflow_names(repo_root, requested_packs)))
+    workflows = workflows_in_packs(pack, names)
+    if workflows:
+        selected.extend(workflow_requirements(load_workflow_catalog(repo_root, pack=pack), workflows))
     from .dependency_ledger import required_skill_closure
 
     return required_skill_closure(repo_root, selected)
@@ -275,15 +286,15 @@ def _taxonomy_row(pack_taxonomy: dict[str, dict[str, Any]], skill_name: str) -> 
     }
 
 
-def load_skill_catalog(repo_root: Path) -> list[SkillInfo]:
-    pack = load_pack_config(repo_root)
+def load_skill_entries(repo_root: Path, pack: PackConfig) -> list[tuple[SkillInfo, dict]]:
+    """Keep the parsed policy metadata with the catalog row for this operation."""
     reverse_packs: dict[str, list[str]] = {}
     for pack_name, skill_names in pack.packs.items():
         for skill_name in skill_names:
             reverse_packs.setdefault(skill_name, []).append(pack_name)
 
     skills_root = repo_root / "ls" / "skills"
-    catalog: list[SkillInfo] = []
+    entries: list[tuple[SkillInfo, dict]] = []
     for skill_dir in sorted(skills_root.iterdir()):
         if not skill_dir.is_dir():
             continue
@@ -291,21 +302,25 @@ def load_skill_catalog(repo_root: Path) -> list[SkillInfo]:
         canonical_name = skill_alias(skill_dir.name)
         legacy_name = legacy_skill_name(canonical_name)
         taxonomy = _taxonomy_row(pack.skill_taxonomy, canonical_name)
-        catalog.append(
-            SkillInfo(
-                name=canonical_name,
-                legacy_name=legacy_name if legacy_name != canonical_name else None,
-                path=skill_dir,
-                description=str(frontmatter.get("description", "")),
-                version=str(frontmatter.get("metadata", {}).get("version", "") if isinstance(frontmatter.get("metadata", {}), dict) else ""),
-                packs=sorted(reverse_packs.get(canonical_name, [])),
-                taxonomy_class=taxonomy["class"],
-                sort_priority=taxonomy["sort_priority"],
-                tags=taxonomy["tags"],
-                owner_scope=taxonomy["owner_scope"],
-            )
+        metadata = frontmatter.get("metadata")
+        info = SkillInfo(
+            name=canonical_name,
+            legacy_name=legacy_name if legacy_name != canonical_name else None,
+            path=skill_dir,
+            description=str(frontmatter.get("description", "")),
+            version=str(metadata.get("version", "")) if isinstance(metadata, dict) else "",
+            packs=sorted(reverse_packs.get(canonical_name, [])),
+            taxonomy_class=taxonomy["class"],
+            sort_priority=taxonomy["sort_priority"],
+            tags=taxonomy["tags"],
+            owner_scope=taxonomy["owner_scope"],
         )
-    return sorted(catalog, key=lambda skill: (skill.sort_priority, skill.name))
+        entries.append((info, frontmatter))
+    return sorted(entries, key=lambda entry: (entry[0].sort_priority, entry[0].name))
+
+
+def load_skill_catalog(repo_root: Path, *, pack: PackConfig | None = None) -> list[SkillInfo]:
+    return [skill for skill, _ in load_skill_entries(repo_root, pack or load_pack_config(repo_root))]
 
 
 def skill_taxonomy_payload(repo_root: Path) -> dict[str, Any]:
@@ -340,8 +355,8 @@ def skill_taxonomy_payload(repo_root: Path) -> dict[str, Any]:
 def validate_skill_catalog(repo_root: Path, *, require_jsonschema: bool = True) -> list[str]:
     issues: list[str] = []
     pack = load_pack_config(repo_root)
-    skills_root = repo_root / "ls" / "skills"
-    canonical_names = {skill.name for skill in load_skill_catalog(repo_root)}
+    entries = load_skill_entries(repo_root, pack)
+    canonical_names = {skill.name for skill, _ in entries}
     taxonomy_names = set(pack.skill_taxonomy)
 
     for pack_name, skill_names in pack.packs.items():
@@ -356,7 +371,8 @@ def validate_skill_catalog(repo_root: Path, *, require_jsonschema: bool = True) 
     for skill_name in sorted(taxonomy_names - canonical_names):
         issues.append(f"taxonomy references missing skill: {skill_name}")
 
-    for skill in load_skill_catalog(repo_root):
+    check = schema_checker(repo_root / "ls/config/skill-frontmatter.schema.json", required=require_jsonschema)
+    for skill, frontmatter in entries:
         taxonomy = pack.skill_taxonomy.get(skill.name, {})
         taxonomy_class = taxonomy.get("class")
         sort_priority = taxonomy.get("sort_priority")
@@ -370,15 +386,7 @@ def validate_skill_catalog(repo_root: Path, *, require_jsonschema: bool = True) 
             issues.append(f"skill taxonomy tags invalid: {skill.name}")
         if not isinstance(owner_scope, str) or not owner_scope.strip():
             issues.append(f"skill taxonomy owner_scope invalid: {skill.name}")
-        frontmatter = parse_skill_frontmatter(skill.path / "SKILL.md")
-        issues.extend(
-            validate_json_schema(
-                frontmatter,
-                repo_root / "ls" / "config" / "skill-frontmatter.schema.json",
-                label=f"{skill.path.relative_to(repo_root)}/SKILL.md frontmatter",
-                required=require_jsonschema,
-            )
-        )
+        issues.extend(check(frontmatter, f"{skill.path.relative_to(repo_root)}/SKILL.md frontmatter"))
         frontmatter_name = str(frontmatter.get("name", ""))
         if skill.path.name.startswith("localsetup-"):
             issues.append(f"source skill directory uses legacy prefix: {skill.path}")

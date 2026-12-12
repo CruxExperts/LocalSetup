@@ -5,7 +5,7 @@ localsetup_provenance:
   emitter: generate-docs
 framework_version: 4.95.2
 source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
-artifact_sha256: 44e7bb240432022bc06163f16ca8b8ca2cec7990dbb558bc05a410979a3d0814
+artifact_sha256: 3f67a480efbf30e03b89a9cd6923b7efcceecb762b08baf710bf48bb82c357c3
 ---
 # Plugin Packs
 
@@ -15,7 +15,7 @@ Portable plugin pack metadata is generated from `ls/config/plugin-packs.yaml`.
 |---|---|---|---|---:|---:|---|
 | `localsetup-bootstrap` | `bootstrap` | `bootstrap` | `codex` | 12 | 3 | `ls-plugin-bootstrap-context` |
 | `localsetup-core` | `core` | `core` | `codex` | 9 | 3 | `ls-plugin-core-context` |
-| `localsetup-dev` | `dev` | `development` | `codex` | 51 | 13 | `ls-plugin-dev-context` |
+| `localsetup-dev` | `dev` | `development` | `codex` | 50 | 13 | `ls-plugin-dev-context` |
 | `localsetup-frontend` | `frontend` | `frontend` | `codex` | 13 | 0 | `ls-plugin-frontend-context` |
 | `localsetup-architecture` | `architecture` | `architecture` | `codex` | 6 | 0 | `ls-plugin-architecture-context` |
 | `localsetup-ops` | `ops` | `operations` | `codex` | 17 | 4 | `ls-plugin-ops-context` |

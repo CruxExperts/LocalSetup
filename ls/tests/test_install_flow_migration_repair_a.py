@@ -28,6 +28,18 @@ def test_mixed_known_and_unknown_lock_platforms_remain_authoritative(tmp_path: P
     assert inferred == ["codex"]
     assert "existing adapter path .claude/skills" not in reasons
 
+def test_migration_scans_authored_files_outside_private_and_build_outputs(tmp_path: Path) -> None:
+    root = tmp_path / "project"
+    (root / "ls/skills/ls-demo").mkdir(parents=True)
+    for directory in (".localsetup-maint/backups", "build/lib", "dist", ".venv-dev", "docs/build"):
+        path = root / directory / "example.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("Use localsetup-demo.\n")
+    (root / "linked.md").symlink_to(root / ".localsetup-maint/backups/example.md")
+    findings = scan_legacy_references(root, include_expected=False)
+    assert [item["path"] for item in findings] == ["docs/build/example.md"]
+
+
 def test_migration_scanner_and_hook_gate(tmp_path: Path) -> None:
     root = make_temp_repo(tmp_path)
     (root / "README.md").write_text(

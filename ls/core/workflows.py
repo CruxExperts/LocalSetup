@@ -8,9 +8,10 @@ from typing import Any
 import yaml
 
 from .manifests import load_pack_config
+from .models import PackConfig
 from .paths import PathValidationError, repo_path
-from .schema import validate_json_schema
-from .skills import parse_skill_frontmatter, selected_pack_names
+from .schema import schema_checker
+from .skills import parse_skill_frontmatter, validated_pack_names
 
 
 WORKFLOW_PACKAGE_PREFIX = "ls-wf-"
@@ -120,8 +121,15 @@ def _repo_or_token_path(repo_root: Path, value: str, field: str, *, token_prefix
         return None, str(exc)
 
 
-def _reverse_workflow_packs(repo_root: Path) -> dict[str, list[str]]:
-    pack = load_pack_config(repo_root)
+@dataclass(frozen=True)
+class _WorkflowEntry:
+    info: WorkflowInfo
+    frontmatter_name: str
+    manifest: dict[str, Any]
+    manifest_error: str | None
+
+
+def _reverse_workflow_packs(pack: PackConfig) -> dict[str, list[str]]:
     reverse: dict[str, list[str]] = {}
     for pack_name, workflow_names in pack.workflow_packs.items():
         for workflow_name in workflow_names:
@@ -129,66 +137,70 @@ def _reverse_workflow_packs(repo_root: Path) -> dict[str, list[str]]:
     return reverse
 
 
-def load_workflow_catalog(repo_root: Path) -> list[WorkflowInfo]:
+def _workflow_entries(repo_root: Path, pack: PackConfig | None) -> list[_WorkflowEntry]:
     workflows_root = repo_root / "ls" / "workflows"
     if not workflows_root.exists():
         return []
 
-    reverse_packs = _reverse_workflow_packs(repo_root)
-    catalog: list[WorkflowInfo] = []
+    reverse_packs = _reverse_workflow_packs(pack or load_pack_config(repo_root))
+    entries = []
     for workflow_dir in sorted(workflows_root.glob("ls-*")):
         if not workflow_dir.is_dir():
             continue
         manifest_path = workflow_dir / "workflow.yaml"
         skill_md = workflow_dir / "SKILL.md"
+        error = None
         try:
             manifest = _load_yaml(manifest_path)
-        except ValueError:
+        except ValueError as exc:
+            error = str(exc)
             manifest = {}
         frontmatter = parse_skill_frontmatter(skill_md) if skill_md.is_file() else {}
         workflow_id = str(manifest.get("workflow_id", "")).strip()
         display_name = str(manifest.get("display_name", "")).strip()
         package = workflow_dir.name
-        catalog.append(
-            WorkflowInfo(
-                package=package,
-                workflow_id=workflow_id,
-                display_name=display_name,
-                description=str(frontmatter.get("description", "")).strip(),
-                aliases=_str_list(manifest, "aliases"),
-                path=workflow_dir,
-                required_skills=_str_list(manifest, "required_skills"),
-                required_tools=_str_list(manifest, "required_tools"),
-                required_docs=_str_list(manifest, "required_docs"),
-                gates=_mapping_list(manifest, "gates"),
-                phases=_mapping_list(manifest, "phases"),
-                validation=_mapping_list(manifest, "validation"),
-                outputs=_str_list(manifest, "outputs"),
-                smoke=_mapping_list(manifest, "smoke"),
-                migration=manifest.get("migration") if isinstance(manifest.get("migration"), dict) else {},
-                packs=sorted(reverse_packs.get(package, [])),
-            )
+        info = WorkflowInfo(
+            package=package,
+            workflow_id=workflow_id,
+            display_name=display_name,
+            description=str(frontmatter.get("description", "")).strip(),
+            aliases=_str_list(manifest, "aliases"),
+            path=workflow_dir,
+            required_skills=_str_list(manifest, "required_skills"),
+            required_tools=_str_list(manifest, "required_tools"),
+            required_docs=_str_list(manifest, "required_docs"),
+            gates=_mapping_list(manifest, "gates"),
+            phases=_mapping_list(manifest, "phases"),
+            validation=_mapping_list(manifest, "validation"),
+            outputs=_str_list(manifest, "outputs"),
+            smoke=_mapping_list(manifest, "smoke"),
+            migration=manifest.get("migration") if isinstance(manifest.get("migration"), dict) else {},
+            packs=sorted(reverse_packs.get(package, [])),
         )
-    return catalog
+        entries.append(_WorkflowEntry(info, str(frontmatter.get("name", "")).strip(), manifest, error))
+    return entries
+
+
+def load_workflow_catalog(repo_root: Path, *, pack: PackConfig | None = None) -> list[WorkflowInfo]:
+    return [entry.info for entry in _workflow_entries(repo_root, pack)]
 
 
 def selected_workflow_names(repo_root: Path, requested_packs: list[str] | None) -> list[str]:
     pack = load_pack_config(repo_root)
-    names = selected_pack_names(repo_root, requested_packs)
-    selected: list[str] = []
-    for pack_name in names:
-        selected.extend(pack.workflow_packs.get(pack_name, []))
-    return sorted(set(selected))
+    return workflows_in_packs(pack, validated_pack_names(pack, requested_packs))
+
+
+def workflows_in_packs(pack: PackConfig, names: list[str]) -> list[str]:
+    return sorted({name for key in names for name in pack.workflow_packs.get(key, [])})
 
 
 def required_skills_for_workflows(repo_root: Path, workflow_names: list[str]) -> list[str]:
-    by_package = {workflow.package: workflow for workflow in load_workflow_catalog(repo_root)}
-    required: set[str] = set()
-    for workflow_name in workflow_names:
-        workflow = by_package.get(workflow_name)
-        if workflow:
-            required.update(workflow.required_skills)
-    return sorted(required)
+    return workflow_requirements(load_workflow_catalog(repo_root), workflow_names)
+
+
+def workflow_requirements(catalog: list[WorkflowInfo], workflow_names: list[str]) -> list[str]:
+    names = set(workflow_names)
+    return sorted({skill for item in catalog if item.package in names for skill in item.required_skills})
 
 
 def workflow_catalog_payload(repo_root: Path) -> dict[str, Any]:
@@ -228,12 +240,12 @@ def validate_workflow_catalog(
         return issues
 
     try:
-        workflows = load_workflow_catalog(repo_root)
+        entries = _workflow_entries(repo_root, pack)
     except ValueError as exc:
         issues.append(str(exc))
         return issues
-    package_names = {workflow.package for workflow in workflows}
-    all_workflow_ids = {workflow.workflow_id for workflow in workflows if workflow.workflow_id}
+    package_names = {entry.info.package for entry in entries}
+    all_workflow_ids = {entry.info.workflow_id for entry in entries if entry.info.workflow_id}
     workflow_ids: dict[str, str] = {}
     aliases: dict[str, str] = {}
 
@@ -244,25 +256,18 @@ def validate_workflow_catalog(
             if workflow_name not in package_names:
                 issues.append(f"pack references missing workflow: {pack_name}:{workflow_name}")
 
-    for workflow in workflows:
+    check_schema = schema_checker(repo_root / "ls/config/workflow.schema.json", required=require_jsonschema)
+    reserved = skill_names | all_workflow_ids | package_names
+    for entry in entries:
+        workflow = entry.info
         skill_md = workflow.path / "SKILL.md"
         manifest_path = workflow.path / "workflow.yaml"
-        frontmatter = parse_skill_frontmatter(skill_md) if skill_md.is_file() else {}
-        frontmatter_name = str(frontmatter.get("name", "")).strip()
-        try:
-            manifest = _load_yaml(manifest_path)
-        except ValueError as exc:
-            issues.append(str(exc))
-            manifest = {}
+        frontmatter_name = entry.frontmatter_name
+        manifest = entry.manifest
+        if entry.manifest_error:
+            issues.append(entry.manifest_error)
         if manifest:
-            issues.extend(
-                validate_json_schema(
-                    manifest,
-                    repo_root / "ls" / "config" / "workflow.schema.json",
-                    label=f"{manifest_path.relative_to(repo_root)}",
-                    required=require_jsonschema,
-                )
-            )
+            issues.extend(check_schema(manifest, str(manifest_path.relative_to(repo_root))))
         missing_keys = sorted(REQUIRED_WORKFLOW_KEYS - set(manifest))
         if missing_keys:
             issues.append(f"workflow manifest missing keys: {manifest_path}:{', '.join(missing_keys)}")
@@ -297,7 +302,6 @@ def validate_workflow_catalog(
         if not workflow.packs:
             issues.append(f"workflow not assigned to a pack: {workflow.package}")
 
-        reserved = set(skill_names) | all_workflow_ids | package_names
         for alias in workflow.aliases:
             normalized = alias.strip().lower()
             if normalized in reserved:

@@ -14,7 +14,7 @@ from .models import PluginPackConfig
 from .paths import PathValidationError, repo_path, validate_repo_relative_path
 from .reference_materializer import materialize_package_artifact, validate_materialized_package
 from .schema import validate_json_schema
-from .selection import resolve_package_selection
+from .selection import PackageSelector
 
 
 SUPPORTED_PLATFORMS = {"codex"}
@@ -135,10 +135,11 @@ def resolve_plugin_packs(repo_root: Path, plugin_packs: list[str] | None = None,
     if platform not in SUPPORTED_PLATFORMS:
         raise ValueError(f"unsupported plugin platform: {platform}")
     resolved: list[ResolvedPluginPack] = []
+    selector = PackageSelector(repo_root)
     for config in _selected_plugin_configs(repo_root, plugin_packs):
         if platform not in config.platforms:
             continue
-        selection = resolve_package_selection(repo_root, packs=[config.source_pack], preset="custom")
+        selection = selector.resolve(packs=[config.source_pack], preset="custom")
         resolved.append(ResolvedPluginPack(config=config, skills=selection.skills, workflows=selection.workflows))
     return resolved
 
@@ -261,7 +262,7 @@ def build_codex_plugins(repo_root: Path, output_root: Path, plugin_packs: list[s
                 skills_dir / skill,
                 package_name=skill,
                 package_type="skill",
-                private_paths=pack.private_paths,
+                pack=pack,
                 emitter="codex-plugin-build",
             )
         for workflow in resolved.workflows:
@@ -271,7 +272,7 @@ def build_codex_plugins(repo_root: Path, output_root: Path, plugin_packs: list[s
                 skills_dir / workflow,
                 package_name=workflow,
                 package_type="workflow",
-                private_paths=pack.private_paths,
+                pack=pack,
                 emitter="codex-plugin-build",
             )
         with tempfile.TemporaryDirectory(prefix="localsetup-plugin-context-") as temp:
@@ -283,7 +284,7 @@ def build_codex_plugins(repo_root: Path, output_root: Path, plugin_packs: list[s
                 skills_dir / resolved.context_skill,
                 package_name=resolved.context_skill,
                 package_type="skill",
-                private_paths=pack.private_paths,
+                pack=pack,
                 emitter="codex-plugin-build",
             )
         skill_names = resolved.all_skill_packages

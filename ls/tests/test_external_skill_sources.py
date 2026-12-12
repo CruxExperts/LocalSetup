@@ -93,6 +93,18 @@ def test_crlf_preserved_and_readonly_directories_rejected(tmp_path):
         source.chmod(0o755)
 
 
+def test_header_can_end_at_eof_without_changing_source_bytes(tmp_path):
+    source = skill(tmp_path)
+    document = source / "SKILL.md"
+    original = b"---\r\nname: team-review\r\ndescription: Review.\r\n---"
+    document.write_bytes(original)
+    assert inspect_external_skill(source, "repo").description == "Review."
+    assert document.read_bytes() == original
+    document.write_bytes(original + b"not-a-delimiter")
+    with pytest.raises(ValueError, match="requires YAML frontmatter"):
+        inspect_external_skill(source, "repo")
+
+
 def test_qualified_selection_and_name_collision(tmp_path):
     from ls.core.selection import resolve_package_selection
     root = Path(__file__).resolve().parents[2]

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 import shutil
 from pathlib import Path
 
@@ -12,6 +13,51 @@ from ls.core.paths import PathValidationError
 from ls.core.skills import validate_skill_catalog
 from ls.core.workflows import validate_workflow_catalog
 from ls.tests.manifest_test_helpers import ROOT, make_workflow_validation_repo
+
+
+def test_catalog_operations_read_each_source_once(tmp_path, monkeypatch):
+    from ls.core.query import skill_payload
+    from ls.core.plan import build_install_plan
+
+    opened = Counter()
+    original_open = Path.open
+    sources = {"pack.yaml", "SKILL.md", "workflow.yaml", "skill-frontmatter.schema.json", "workflow.schema.json"}
+
+    def track_open(path, *args, **kwargs):
+        if path.name in sources and path.is_relative_to(ROOT / "ls"):
+            opened[path] += 1
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", track_open)
+    for operation in (validate_skill_catalog, validate_workflow_catalog, skill_payload):
+        opened.clear()
+        operation(ROOT)
+        assert max(opened.values()) == 1, opened
+
+    opened.clear()
+    plan = build_install_plan(
+        ROOT, home=tmp_path / "home", target_root=tmp_path, platform_ids=["codex"],
+        skills=["localsetup-context"], exclude_skills=["ls-system-changes-backup"],
+        skill_classes=["core"], skill_tags=["git"], workflows=["git-repair-hygiene"],
+    )
+    assert "ls-localsetup-project-context" in plan.rollback_metadata["skills"]
+    assert max(opened.values()) == 1, opened
+
+
+def test_skill_search_tracks_renames_tags_and_current_metadata(tmp_path):
+    from ls.core.query import skill_payload
+
+    root = make_workflow_validation_repo(tmp_path)
+    skill = root / "ls/skills/ls-localsetup-project-context/SKILL.md"
+    config = root / "ls/config/pack.yaml"
+    pack = yaml.safe_load(config.read_text())
+    pack["alias_policy"] = {"skill_renames": {"ls-context": skill.parent.name}}
+    pack["extensions"] = {"skill_taxonomy": {skill.parent.name: {"tags": ["orientation"]}}}
+    config.write_text(yaml.safe_dump(pack))
+    assert skill_payload(root, "orientation")["skills"][0]["description"] == "Context."
+    skill.write_bytes(b"---\r\nname: ls-localsetup-project-context\r\ndescription: Revised.\r\nrisk: high\r\n---")
+    matched = skill_payload(root, "framework:localsetup-context")["skills"]
+    assert [(item["description"], item["risk"]) for item in matched] == [("Revised.", "high")]
 
 
 def test_skill_frontmatter_schema_rejects_unknown_field(tmp_path: Path) -> None:
@@ -484,6 +530,10 @@ migration: {}
 
     issues = validate_workflow_catalog(root)
     assert any("workflow alias conflicts with reserved name" in issue for issue in issues)
+    from ls.core.selection import resolve_package_selection
+
+    with pytest.raises(ValueError, match="ambiguous workflow selector zeta"):
+        resolve_package_selection(root, preset="custom", workflows=["zeta"])
 
 
 def test_pack_manifest_rejects_absolute_public_path(tmp_path: Path) -> None:

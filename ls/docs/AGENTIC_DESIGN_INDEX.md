@@ -50,7 +50,7 @@ separately licensed components.
 | [SKILL_IMPORTING.md](SKILL_IMPORTING.md) | Import from URL or path; discover, validate, security-screen, summarize; user selects which skills to import; normalization (Phase 1 + Phase 2) mandatory |
 | [SKILL_NORMALIZATION.md](SKILL_NORMALIZATION.md) | Phase 1: document normalization (platform choice when platform-specific). Phase 2: tooling rewrite to framework standard. Spec compliance and approval flow. |
 | [SKILL_DISCOVERY.md](SKILL_DISCOVERY.md) | Public skill registries ([PUBLIC_SKILL_REGISTRY.urls](PUBLIC_SKILL_REGISTRY.urls), [PUBLIC_SKILL_INDEX.yaml](PUBLIC_SKILL_INDEX.yaml)); recommend similar when creating/importing |
-| [TASK_SKILL_MATCHING.md](TASK_SKILL_MATCHING.md) | Task-to-installed-skill matching flow: single vs batch, auto-pick/parcel, complementary public-skill suggestions |
+| [TASK_SKILL_MATCHING.md](TASK_SKILL_MATCHING.md) | Choose available skills for single tasks and batches, resolve ambiguous names and request public suggestions |
 | [ops/tmux-ops-managed.md](ops/tmux-ops-managed.md) | Managed tmux ops: state layout, human flow, agent flow, command reference, JSON examples, timeout/cancel semantics |
 | [ops/herdr-ops.md](ops/herdr-ops.md) | Herdr master/specialist routing, owned panes and tasks, remote lifecycle, and source provenance |
 | [ops/tmux-ops-remote.md](ops/tmux-ops-remote.md) | Tmux ops when tmux runs on another host: REMOTE_TMUX_HOST, REMOTE_TMUX_CWD; use `tmux_ops run` as usual |

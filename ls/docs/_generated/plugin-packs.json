@@ -117,7 +117,6 @@
         "ls-vercel-web-design",
         "ls-web-artifacts-builder",
         "ls-web-scraping-patterns",
-        "ls-agent-capability-routing",
         "ls-humanize-ai-writing"
       ],
       "source_pack": "dev",
@@ -398,7 +397,7 @@
   ],
   "provenance": {
     "artifact_path": "ls/docs/_generated/plugin-packs.json",
-    "artifact_sha256": "3f9c7b10602c6ff785cc1fac07a4a687c632221190eb7bdfe22df4c0e658dae1",
+    "artifact_sha256": "bb2116a837ab8e21fc51991ff22854d516ce5c1d6a337d52e041292768eb9ef8",
     "emitter": "generate-docs",
     "framework_version": "4.95.2",
     "schema_version": 1,

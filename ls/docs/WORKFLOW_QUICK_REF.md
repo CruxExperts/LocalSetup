@@ -8,7 +8,7 @@ localsetup_provenance:
   emitter: generate-docs
 framework_version: 4.95.2
 source_commit: 261dd505f48b8fb7de857afd25e1c1d529abf96a
-artifact_sha256: 8930593d2e268f67e8445efaa6a6e1c0d841b85ed4295eca59628af279e51a29
+artifact_sha256: 74e521bdea5d879ee1a6989f058de804123177cc858892a8ff85abaad5dfb58d
 ---
 # Workflow quick reference
 
@@ -22,7 +22,7 @@ This page is generated from `ls/workflows/*/workflow.yaml`.
 | `contribution-review-submit` | Contribution, Review, and Submission | contribution journey; resume contribution | `ls-wf-contribution-review-submit` | `ls-git-merge-rebase`; `ls-requesting-code-review`; `ls-receiving-code-review`; `ls-github-release-publishing` |
 | `git-repair-hygiene` | Git Repair Hygiene | git repair pipeline; ls-workflow-pipeline-git-repair-hygiene; pipeline-git-repair-hygiene | `ls-wf-git-repair-hygiene` | `ls-git-broken-state-recovery`; `ls-git-merge-rebase`; `ls-localsetup-framework-changes` |
 | `github-repository-settings-audit` | GitHub Repository Settings Audit | github repository enhancement; audit GitHub repository settings; configure GitHub maintenance; ls-workflow-github-repository-enhancement; github-repository-enhancement | `ls-wf-github-repository-settings-audit` | `ls-github-release-publishing`; `ls-system-changes-backup`; `ls-docs-source-drift`; `ls-docs-create-move`; `ls-write-run-tests`; `ls-localsetup-framework-changes`; `ls-git-merge-rebase`; `ls-version-bump-commits` |
-| `lscli-compact-worker` | LSCli Compact Worker Qualification | lscli compact worker; qualify local compact worker; ls-workflow-lscli-compact-worker | `ls-wf-lscli-compact-worker` | `ls-agent-capability-routing`; `ls-task-skill-matcher` |
+| `lscli-compact-worker` | LSCli Compact Worker Qualification | lscli compact worker; qualify local compact worker; ls-workflow-lscli-compact-worker | `ls-wf-lscli-compact-worker` | `ls-task-skill-matcher` |
 | `multi-phase-task-execution` | Multi-Phase Task Execution | umbrella workflow; ls-workflow-umbrella-run; umbrella-run | `ls-wf-multi-phase-task-execution` | n/a |
 | `openpgp-key-lifecycle` | OpenPGP Key Lifecycle | manage OpenPGP keys; recover OpenPGP authority; share encrypted artifacts; share private provenance; verify encrypted file; ls-workflow-openpgp-lifecycle; openpgp-lifecycle | `ls-wf-openpgp-key-lifecycle` | n/a |
 | `organize-user-files` | Organize User Files | organize personal files; sort user documents and images | `ls-wf-organize-user-files` | `ls-localsetup-project-context`; `ls-system-changes-backup` |

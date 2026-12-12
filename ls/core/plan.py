@@ -2,15 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .aliases import collect_skill_aliases
 from .adapters import adapter_targets, personal_adapter_targets, validate_platform_selectors
 from .installation_ownership import resolve_skill_scope
-from .manifests import load_pack_config, load_platforms
+from .manifests import load_platforms
 from .models import DeployPlan, PlanAction
 from .client_registry.historical import HISTORICAL_ADAPTERS
 from .paths import expand_user_path
-from .selection import resolve_package_selection
-from .skills import load_skill_catalog
+from .selection import PackageSelector
 
 
 def build_install_plan(
@@ -45,14 +43,15 @@ def build_install_plan(
     if attach_mode not in {"symlink", "portable"}:
         raise ValueError(f"unsupported attach mode: {attach_mode}")
 
-    pack = load_pack_config(repo_root)
+    attachment_root = target_root or repo_root
+    selector = PackageSelector(repo_root, attachment_root, home)
+    pack = selector.pack
     platforms = load_platforms(repo_root)
     validate_platform_selectors(repo_root, platform_ids)
     selected_ids = set(platform_ids or [])
     selected_platforms = [p for p in platforms if p.platform_id in selected_ids]
     if "hermes-agent" in selected_ids and attach_mode != "portable":
         raise ValueError("Hermes requires independent copies; select --mode portable")
-    attachment_root = target_root or repo_root
     scope = resolve_skill_scope(attachment_root, skill_scope)
     global_root = expand_user_path(pack.global_root, home)
 
@@ -88,8 +87,7 @@ def build_install_plan(
     if not legacy_selector_present and not global_selector_present:
         global_selection_preset = "normal"
 
-    global_selection = resolve_package_selection(
-        repo_root,
+    global_selection = selector.resolve(
         packs=global_packs if global_packs is not None else packs,
         preset=global_selection_preset,
         skills=global_skills if global_skills is not None else skills,
@@ -97,13 +95,10 @@ def build_install_plan(
         skill_tags=global_skill_tags if global_skill_tags is not None else skill_tags,
         exclude_skills=global_exclude_skills if global_exclude_skills is not None else exclude_skills,
         workflows=global_workflows if global_workflows is not None else workflows,
-        target_root=attachment_root,
-        home=home,
     )
     if selected_platforms:
         if repo_selector_present:
-            repo_selection = resolve_package_selection(
-                repo_root,
+            repo_selection = selector.resolve(
                 packs=repo_packs if repo_packs is not None else packs,
                 preset=repo_preset if repo_preset is not None else preset,
                 skills=repo_skills if repo_skills is not None else skills,
@@ -111,12 +106,9 @@ def build_install_plan(
                 skill_tags=repo_skill_tags if repo_skill_tags is not None else skill_tags,
                 exclude_skills=repo_exclude_skills if repo_exclude_skills is not None else exclude_skills,
                 workflows=repo_workflows if repo_workflows is not None else workflows,
-                target_root=attachment_root,
-                home=home,
             )
         elif legacy_selector_present:
-            repo_selection = resolve_package_selection(
-                repo_root,
+            repo_selection = selector.resolve(
                 packs=packs,
                 preset=preset,
                 skills=skills,
@@ -124,13 +116,11 @@ def build_install_plan(
                 skill_tags=skill_tags,
                 exclude_skills=exclude_skills,
                 workflows=workflows,
-                target_root=attachment_root,
-                home=home,
             )
         else:
-            repo_selection = resolve_package_selection(repo_root, target_root=attachment_root, home=home)
+            repo_selection = selector.resolve()
     else:
-        repo_selection = resolve_package_selection(repo_root, preset="custom", target_root=attachment_root, home=home)
+        repo_selection = selector.resolve(preset="custom")
 
     from .skills_external import binding_artifact_path
     from .provenance_source import framework_version
@@ -146,13 +136,13 @@ def build_install_plan(
     bindings = {name: {**binding, "artifact_path": str(binding_artifact_path(global_root, binding)),
                        "integrated_framework_version": framework_version(repo_root),
                        "disposition": "managed_projection"} for name, binding in bindings.items()}
-    sort_order = {skill.name: (skill.sort_priority, skill.name) for skill in load_skill_catalog(repo_root)}
+    sort_order = selector.sort_order
     selected_names = sorted(
         set([*global_selection.skills, *repo_selection.skills]),
         key=lambda name: sort_order.get(name, (1_000_000, name)),
     )
     selected_workflows = list(dict.fromkeys([*global_selection.workflows, *repo_selection.workflows]))
-    legacy_aliases = collect_skill_aliases(repo_root / "ls" / "skills")
+    legacy_aliases = selector.legacy_aliases
     selected_aliases = {alias: name for alias, name in legacy_aliases.items() if name in selected_names}
     actions: list[PlanAction] = [
         PlanAction("ensure_dir", global_root),

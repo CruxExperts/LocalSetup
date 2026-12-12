@@ -67,7 +67,7 @@ def verify_install(
         elif not is_managed_package(skill_path):
             issues.append(f"managed marker missing: {skill_path}")
         else:
-            package_validation = validate_materialized_package(skill_path, repo_root=repo_root)
+            package_validation = validate_materialized_package(skill_path, repo_root=repo_root, pack=pack, home=home)
             if not package_validation["ok"]:
                 issues.extend(f"managed skill package invalid: {skill_path}: {issue}" for issue in package_validation["issues"])
 
@@ -79,7 +79,7 @@ def verify_install(
         elif not is_managed_package(workflow_path):
             issues.append(f"managed marker missing: {workflow_path}")
         else:
-            package_validation = validate_materialized_package(workflow_path, repo_root=repo_root)
+            package_validation = validate_materialized_package(workflow_path, repo_root=repo_root, pack=pack, home=home)
             if not package_validation["ok"]:
                 issues.extend(f"managed workflow package invalid: {workflow_path}: {issue}" for issue in package_validation["issues"])
 

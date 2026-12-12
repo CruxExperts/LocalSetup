@@ -6,7 +6,7 @@ owner_skill: ls-task-skill-matcher
 
 # Task-to-skill matching (LocalSetup)
 
-**Purpose:** Define how agents map user tasks to installed skills with minimal interruption, plus complementary recommendations from the public skill index.
+Choose an available skill for the requested outcome. Use public discovery when requested or required by a creation or import workflow.
 
 ## Scope
 
@@ -16,45 +16,42 @@ owner_skill: ls-task-skill-matcher
 
 ## Core behavior
 
-1. **Mode detection**
-   - Treat as **batch** when user request includes multiple distinct subtasks, or says "batch", "multiple steps", or "run the whole thing".
-   - Otherwise treat as **single task**.
+| Request | Response |
+|---|---|
+| The user names an available skill | Load it directly. Disclose an unavailable skill before suggesting a replacement. |
+| A task has one clear match | Use it within the existing authorization. Skip selection prompts and unrelated public searches. |
+| The user asks which skill to use | Recommend a match and explain why. Wait for an execution request before acting. |
+| Options differ in outcome, access, cost or disclosure | Use `ls-task-skill-matcher` to narrow the choice. Ask only for a decision that still matters. |
+| The task has several steps | Choose the sequence once and reuse applicable results. Honor requests to choose at each step or by phase. |
+| No available skill fits | Explain any missing prerequisite. Continue independent work with authorized tools where possible. |
 
-2. **Named-skill override**
-   - If user names a specific skill, load that skill directly.
-   - Do not run task-skill-matcher in that case.
-
-3. **When to invoke matcher**
-   - Invoke `ls-task-skill-matcher` when skill choice is uncertain, or when user asks "what skill should I use?" / "pick the best".
-
-4. **Single-task flow**
-   - If one clear installed match exists, ask once: "Use this skill?"
-   - If `ls-find-public-skills` is available to the current client, delegate complementary public suggestions and include up to 3 returned recommendations in the same response (one-line reason each). Otherwise report public discovery unavailable with no recommendations and continue installed-skill selection.
-
-5. **Batch flow**
-   - Prompt once at start with options: auto-pick for full run, parcel prompts, or parcel auto-pick.
-   - If auto-pick is chosen, show planned skill sequence first, then proceed without repeated skill prompts.
-   - If parcel phases are unclear, propose one parcel (whole task).
-
-6. **No installed fit**
-   - Say no installed skill fits.
-   - Offer up to 3 returned complementary public skills to import when discovery is available; otherwise report public discovery unavailable with no recommendations.
-   - Optionally suggest creating a new skill via `ls-create-agent-skills`.
+For example, a request to check a project and summarize its errors does not
+require an extra skill-selection menu. If a repository skill and a personal
+skill have the same name, resolve the intended origin before using either.
 
 ## Public index handling
 
 - `ls-find-public-skills` owns [PUBLIC_SKILL_INDEX.yaml](PUBLIC_SKILL_INDEX.yaml) availability, freshness policy, prompts, and maintenance. Delegate the public discovery flow only when that skill is available to the current client; do not define another policy here. If unavailable, return no public recommendations without reading the index as a fallback or automatically installing a package.
-- Present the installed-skill match and "Use this skill?" first. Preserve discovery's returned last-refresh status (date and age when available), availability and freshness disclosures, and any pending user question.
-- If discovery returns no recommendations, report that result and continue the installed-skill flow. Complementary suggestions use only the returned discovery results.
+- When discovery is in scope, present up to three complementary suggestions with a reason for each. Preserve returned last-refresh dates and ages, availability, freshness disclosures and any pending question.
+- If discovery returns no recommendations, report that result and continue independent work. Import and installation require their own authority.
 
 ## Platform paths
 
-Use the current platform context loader/index per [PLATFORM_REGISTRY.md](PLATFORM_REGISTRY.md):
+Use the active client's exposed names, descriptions and paths. The
+[platform registry](PLATFORM_REGISTRY.md) documents client-specific discovery.
+Instructions in a context file may refer to packages the session cannot load.
 
-- Cursor: `.cursor/rules/ls-context-index.md` (or skills section in `.cursor/rules/ls-context.mdc`)
-- Claude Code: `.claude/CLAUDE.md`
-- Codex: `AGENTS.md`
-- OpenClaw: context path per platform registry
+Use `localsetup skill search git` to search framework names, descriptions,
+classes and tags. An exact published alias such as `framework:ls-context`
+also finds the current package. Results retain ownership, risk and permissions
+where supplied. Confirm the package is available to the client before use.
+Use `localsetup workflow search` to look up workflow IDs and aliases.
+
+Each selection reads the source catalog for that operation. Global and
+repository choices in one install plan share the same information. The next
+plan reads changes from disk. Project recommendations skip version control,
+dependency folders, standard virtual environments and private agent state when
+looking for nested service and nginx configuration files.
 
 ## References
 

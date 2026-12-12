@@ -36,13 +36,18 @@ Use [WORKFLOW_PACKAGES.md](WORKFLOW_PACKAGES.md) as the canonical definition of:
 
 ## Task-to-skill matching flow
 
-- **Mode detection:** Treat as **batch** when user request includes multiple distinct subtasks, or says "batch", "multiple steps", or "run the whole thing". Otherwise treat as **single task**.
-- **Named skill override:** If user names a specific skill, load that skill directly. Do not run task-skill-matcher.
-- **When to invoke matcher:** When uncertain which skill fits, or when user asks "what skill should I use?" / "pick the best", load `ls-task-skill-matcher`.
-- **Single task behavior:** If one clear installed match exists, ask once "Use this skill?" before loading. If `ls-find-public-skills` is available to the current client, delegate complementary public suggestions to it; it owns [PUBLIC_SKILL_INDEX.yaml](PUBLIC_SKILL_INDEX.yaml) policy. Include up to 3 returned recommendations in the same response (one-line reason each), preserving discovery's index-status disclosures and any pending user question. Otherwise report public discovery unavailable with no recommendations and continue installed-skill selection; do not read the index as a fallback or automatically install a package.
-- **Batch behavior:** Prompt once at start with options: auto-pick for whole job, parcel-by-parcel prompts, or parcel auto-pick. If auto-pick is chosen, state the planned skill sequence first, then proceed without repeated skill prompts.
-- **No installed fit:** Say that no installed skill fits, offer up to 3 returned complementary public skills to import when discovery is available (otherwise report public discovery unavailable with no recommendations), and optionally suggest creating a skill via `ls-create-agent-skills`.
-- **Reference:** Full procedure and output format live in skill `ls-task-skill-matcher` and [TASK_SKILL_MATCHING.md](TASK_SKILL_MATCHING.md).
+Load an explicitly named available skill directly. Proceed with a clear match
+within existing authority. For several steps, choose a sequence once and honor
+the user's preferred checkpoints. Use `ls-task-skill-matcher` when uncertain or
+when asked for recommendations. It distinguishes advice from execution and
+routes requested public suggestions to `ls-find-public-skills`. See
+[task-to-skill matching](TASK_SKILL_MATCHING.md) for examples and limits.
+
+The active client owns role, model and effort selection. The experimental
+`ls-agent-capability-routing` package retains its static lane selector for
+explicit requests. The normal preset includes compact-worker qualification
+without requiring that selector. Existing installations retain their recorded
+selections until updated through the usual installation workflow.
 
 ## Platform paths
 

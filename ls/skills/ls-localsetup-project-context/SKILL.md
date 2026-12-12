@@ -2,7 +2,7 @@
 name: ls-localsetup-project-context
 description: "LocalSetup framework context - overview, invariants, resolver rules, install layout, and skills index. Load first when working in a repo that uses LocalSetup."
 metadata:
-  version: "1.9"
+  version: "1.10"
 ---
 
 # LocalSetup - Framework Context
@@ -201,7 +201,7 @@ Before publish, run publish preflight against the intended base and keep generat
 
 ## Agent Orchestration And Model Budget
 
-Use the smallest capable model for inventory and low-risk scouting. Escalate for security, release blockers, architecture, and high-risk review findings only when uncertainty, risk, or complexity justifies it.
+Use the active client's configured roles and preserve the user's model and effort choices. Delegate independent work when it improves evidence or saves time. Use the least costly capable role for inventory and low-risk scouting. Match review effort to the risk and uncertainty of the change.
 
 For current model names, routing preferences, pricing, limits, and rate-card handling, verify the provider's official documentation or current product source before making cost-sensitive decisions.
 
@@ -211,13 +211,8 @@ For current model names, routing preferences, pricing, limits, and rate-card han
 - Machine-readable generated facts: `localsetup://doc/_generated/facts.json`.
 - Skill taxonomy source: `<framework-root>/config/pack.yaml`; generated view: `localsetup://doc/_generated/skill-taxonomy.json`.
 - Treat short skill mentions in always-loaded platform context as orientation only; generated catalog and each skill's frontmatter are the current source of truth.
-- `ls-nodejs-nextjs-development`: Node.js/Next.js/React runbook.
-- `ls-github-starredrepos-sync`: GitHub starred repository archive workflow.
-- `ls-codex-heartbeat-checks`: opt-in heartbeat harness.
-- `ls-shadcn-ui-components`: shadcn/ui component workflow.
-- `ls-omniroute-skills-update`: OmniRoute update reporting.
-- `ls-typescript-code-quality`: TypeScript/TSX code quality.
-- `ls-ui-browser-debugging`: UI review and browser-driven debugging with Chrome DevTools MCP.
+- Search by name, description, class or tag with `localsetup skill search <term>`. Published aliases remain searchable. Use `localsetup workflow search <term>` for multi-step tasks.
+- Confirm availability in the current client. Resolve conflicting names by origin before loading instructions. A search result alone grants no authority to install, import or run anything.
 
 ## Key Docs
 
@@ -244,8 +239,8 @@ Resolve these with `localsetup path doc <name>` when a directly followable path 
 - For Herdr pane, task, remote setup, or upgrade work, load `ls-herdr-task-routing` first;
   it owns provenance and routes to the relevant specialist in the normal `ops` pack.
 
-- Treat as batch when the request has multiple distinct subtasks or asks to run the whole workflow.
-- If the user names a specific skill, load it directly.
+- Choose one sequence for a batch unless the user asks to select skills by phase.
+- Load an explicitly named available skill directly. Proceed on a clear match within existing authority.
 - If uncertain which skill fits, or the user asks what skill to use, load `ls-task-skill-matcher`.
 - Keep matching behavior short here; detailed matching belongs to `ls-task-skill-matcher`.
 

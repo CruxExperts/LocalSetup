@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 import re
 
@@ -18,18 +19,16 @@ def skill_alias(skill_name: str) -> str:
 
 
 def collect_skill_aliases(skills_root: Path) -> dict[str, str]:
-    aliases: dict[str, str] = {}
-    current_skill_names: set[str] = set()
-    for skill_dir in sorted(skills_root.iterdir()):
-        if not skill_dir.is_dir():
-            continue
-        canonical_name = skill_alias(skill_dir.name)
-        current_skill_names.add(canonical_name)
-        aliases[legacy_skill_name(canonical_name)] = canonical_name
-
+    names = (skill_alias(path.name) for path in skills_root.iterdir() if path.is_dir())
     pack_path = skills_root.parent / "config" / "pack.yaml"
     pack = _load_yaml(pack_path) if pack_path.exists() else {}
-    policy = pack.get("alias_policy", {})
+    return skill_aliases_for(names, pack.get("alias_policy", {}))
+
+
+def skill_aliases_for(names: Iterable[str], policy: dict) -> dict[str, str]:
+    """Resolve published aliases against the names from the same catalog read."""
+    current_skill_names = set(names)
+    aliases = {legacy_skill_name(name): name for name in sorted(current_skill_names)}
     if not isinstance(policy, dict):
         raise ValueError("alias_policy must be a mapping")
     renames = policy.get("skill_renames", {})

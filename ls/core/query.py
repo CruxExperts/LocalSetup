@@ -3,19 +3,25 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from .aliases import skill_aliases_for
 from .manifests import load_pack_config
-from .selection import has_container_project, recommended_packs_for_target
-from .skills import load_skill_catalog, parse_skill_frontmatter
+from .selection import packs_for_signals, project_signals
+from .skills import load_skill_entries
 from .workflows import load_workflow_catalog
 
 
 def skill_payload(repo_root: Path, query: str | None = None, *,
                   target_root: Path | None = None, home: Path | None = None) -> dict[str, Any]:
     rows = []
-    for skill in load_skill_catalog(repo_root):
-        if query and query.lower() not in f"framework:{skill.name} {skill.description}".lower():
+    pack = load_pack_config(repo_root)
+    entries = load_skill_entries(repo_root, pack)
+    needle = (query or "").casefold()
+    aliases = skill_aliases_for((skill.name for skill, _ in entries), pack.alias_policy)
+    alias_target = aliases.get(needle.removeprefix("framework:"))
+    for skill, frontmatter in entries:
+        searchable = f"framework:{skill.name} {skill.description} {skill.taxonomy_class} {' '.join(skill.tags)}"
+        if needle and skill.name != alias_target and needle not in searchable.casefold():
             continue
-        frontmatter = parse_skill_frontmatter(skill.path / "SKILL.md")
         rows.append(
             {
                 "name": skill.name,
@@ -37,7 +43,7 @@ def skill_payload(repo_root: Path, query: str | None = None, *,
         from .skills_external import discover_external_skills
         external, findings = discover_external_skills(target_root, home)
         for skill in external:
-            if query and query.lower() not in f"{skill.selector} {skill.description}".lower():
+            if needle and needle not in f"{skill.selector} {skill.description}".casefold():
                 continue
             rows.append({**skill.receipt(), "description": skill.description,
                          "path": str(skill.path), "packs": [],
@@ -89,20 +95,11 @@ def graph_payload(repo_root: Path) -> dict[str, Any]:
         edges.extend({"from": pack_name, "to": skill, "type": "pack_skill"} for skill in skills)
     for pack_name, workflows in pack.workflow_packs.items():
         edges.extend({"from": pack_name, "to": workflow, "type": "pack_workflow"} for workflow in workflows)
-    for workflow in load_workflow_catalog(repo_root):
+    for workflow in load_workflow_catalog(repo_root, pack=pack):
         edges.extend({"from": workflow.package, "to": skill, "type": "workflow_requires_skill"} for skill in workflow.required_skills)
     return {"edges": edges}
 
 
 def adopt_recommendations(target_root: Path) -> dict[str, Any]:
-    signals = {
-        "node": (target_root / "package.json").exists(),
-        "python": (target_root / "pyproject.toml").exists() or (target_root / "uv.lock").exists(),
-        "docker": has_container_project(target_root),
-        "github_actions": (target_root / ".github" / "workflows").is_dir(),
-        "ansible": any((target_root / name).exists() for name in ("ansible.cfg", "playbook.yml", "site.yml")),
-        "terraform": any(target_root.glob("*.tf")),
-        "nginx": any(target_root.glob("**/nginx*.conf")),
-        "systemd": any(target_root.glob("**/*.service")),
-    }
-    return {"target_root": str(target_root), "signals": signals, "recommended_packs": recommended_packs_for_target(target_root)}
+    signals = project_signals(target_root)
+    return {"target_root": str(target_root), "signals": signals, "recommended_packs": packs_for_signals(signals)}

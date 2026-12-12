@@ -1,8 +1,8 @@
 ---
 name: ls-task-skill-matcher
-description: "Match user tasks to installed LocalSetup skills, recommend top matches, and run single-task or batch skill-selection flow with minimal interruption. Delegates complementary public-skill discovery to ls-find-public-skills."
+description: "Use when a task could fit several available skills, the user requests a recommendation, or a batch needs a skill sequence. Resolve choices from the active client and keep optional public discovery separate."
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Task-to-skill matcher
@@ -17,17 +17,14 @@ metadata:
 
 ## Do not use this skill
 
-- If user names a specific skill to run, load that skill directly and skip this matcher.
+- Load an explicitly named available skill directly. If it is unavailable, say so and explain any alternative before substituting it.
 
 ## Sources and scope
 
-- Read installed-skill candidates from the **current platform's context loader/index**. Use the platform registry documentation when available.
-- Cursor: the workspace Cursor context index or skills section.
-- Claude Code: the workspace Claude context file.
-- Codex: the workspace `AGENTS.md`.
-- Other platforms: the workspace context source identified by the platform registry.
-- For complementary public-skill suggestions, check whether `ls-find-public-skills` is available to the current client. If available, load it and delegate the public discovery flow. If unavailable, report "Public-skill discovery is unavailable. Recommendations: none." and continue installed-skill selection; do not read the public index as a fallback or install a missing package automatically.
-- For framework-generated catalogs, prefer `ls/docs/_generated/skill-taxonomy.json` and `ls/docs/SKILLS.md`; both are sorted by `sort_priority` then skill ID and expose class, tags, and pack membership.
+- Start with skill names, descriptions and paths exposed by the active client. Load only the relevant instructions and references. Check the client registry for its discovery mechanism when needed.
+- Workspace guidance such as `AGENTS.md`, Claude instructions or a Cursor index can describe capabilities that are absent from this session. Confirm availability before offering execution.
+- For source discovery, use `localsetup skill search <term>` or `localsetup workflow search <term>`. A published skill alias can identify its current framework package. A qualified selector such as `framework:ls-context` distinguishes its origin from a custom skill.
+- For the full framework inventory, resolve `localsetup path doc SKILLS.md` or `localsetup path doc WORKFLOW_REGISTRY.md`. The skill catalog and generated taxonomy list class, tags and packs in priority and ID order. Catalog order is a stable tie-breaker, never a grant of authority.
 
 ## Rule ownership
 
@@ -46,33 +43,31 @@ This skill owns task-to-skill selection behavior. `TASK_SKILL_MATCHING.md` and `
 
 1. **Collect intent**
    - Extract user intent and any task constraints.
-   - If user already named a skill, stop matching and load that skill.
+   - Distinguish a request to recommend from a request to act. Check scope, permissions and the active client's tool restrictions before execution.
 
 2. **Rank installed skills**
-   - Compare intent against each installed skill's "when to use" text.
-   - Rank by relevance (keyword and description relevance).
-   - If uncertain, prepare top 3 candidates with one-line "why it fits".
+   - Match the requested outcome, inputs and environment to the descriptions. Check the leading candidate's triggers, exclusions and prerequisites.
+   - Prefer the owner of the requested operation. Keep a workflow's required checks, even when individual steps look familiar.
+   - If two origins share a name, identify the intended source. Never silently switch between a custom skill and a framework package.
 
 3. **Single-task flow**
-   - If one clear installed match exists, ask once: **"Use this skill?"**
-   - Show the installed match and **"Use this skill?"** first, then request complementary public suggestions only if `ls-find-public-skills` is available, using the availability rule above.
-   - Same turn: include up to 3 recommendations returned by discovery, preserving its index-status disclosures and any pending user question. If discovery returns no recommendations, report that result; it does not prevent installed-skill selection.
+   - For one clear match, name the skill briefly and proceed with the authorized work. For a recommendation, explain the fit and stop there.
+   - For equivalent choices, pick the closest fit. If the choice changes the outcome, cost, disclosure or authority, ask one focused question with up to three alternatives and a short reason for each.
+   - For example, a request to review a pull request can use an available review skill. A request for advice on which review skill to use calls for a recommendation. Neither request by itself authorizes posting a review.
 
 4. **Batch / long-running flow**
-   - Prompt once at start with options:
-     - Auto-pick best skill for the whole run.
-     - Parcel-by-parcel prompts.
-     - Parcel auto-pick.
-   - If auto-pick is chosen, show planned skill sequence first (best-effort), then proceed without repeated skill prompts.
-   - If user chooses parcels and phases are unclear, propose one parcel (whole task), then ask prompt-vs-auto-pick for that parcel.
+   - Choose the smallest sequence that covers the task, state it briefly, and reuse applicable evidence. Revisit a choice if requirements or available capabilities change.
+   - Honor requests for step-by-step selection or automatic selection within each phase. If the user asks to choose by phase and gives no boundaries, propose the whole task as one phase.
+   - For example, a documentation update and its validation can use the authoring and alignment skills in sequence without a separate selection prompt for each.
 
 5. **No installed fit**
-   - State that no installed skill is a good fit.
-   - If `ls-find-public-skills` is available, offer up to 3 returned complementary public skills to import; otherwise report the unavailable/no-recommendations result above.
-   - Optionally suggest creating a new skill with `ls-create-agent-skills`.
+   - If no available skill fits, identify the gap and continue directly when the task permits. If a required capability is missing, explain what remains blocked.
+   - For a reusable gap, suggest creating a skill with `ls-create-agent-skills` when appropriate.
 
 ## Public index rules
 
+- Use `ls-find-public-skills` when the user requests public suggestions or an active creation or import workflow calls for it. Skip this step for routine installed-skill selection.
+- If requested discovery is unavailable, report that there are no public recommendations and continue independent work. Never read the public index as a fallback, transmit private task details or install packages automatically.
 - Do not implement a separate stale-index policy in this matcher. `ls-find-public-skills` owns the public index, the standard last-refresh reminder, stale detection, user prompt, refresh, and scrub behavior.
 - Preserve discovery's returned last-refresh status (date and age when available), availability and freshness disclosures, and any pending user question. Do not calculate a separate freshness decision, reconstruct its prompts, or perform its maintenance sequence in this matcher.
 - For complementary suggestions: return up to 3 public skills from the discovery result, each with one-line fit reason.
@@ -81,8 +76,8 @@ This skill owns task-to-skill selection behavior. `TASK_SKILL_MATCHING.md` and `
 ## Output style
 
 - Keep outputs short, actionable, and consistently structured.
-- For uncertain match: show top 3 installed candidates, each with one-line reason, then ask user to choose or say "pick the best".
-- For single clear match: ask once, then show complementary public options in the same response.
+- For an explicit comparison, show up to three relevant available candidates with a one-line reason for each. Identify any meaningful tradeoff and recommend one.
+- If asked to pick the best, state the choice. Preserve any separate approval needed for the action.
 - For public complementary suggestions, use available enriched fields from the public index entries returned by `ls-find-public-skills`:
   - Prefer `summary_short` over raw description.
   - Include notable `requirements` or `risk_flags` in one short line.

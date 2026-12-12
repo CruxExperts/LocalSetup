@@ -179,7 +179,6 @@ For long-running interactive work, give the human operator concise, scannable pr
 ## Agent orchestration and model budget
 - For non-trivial Codex CLI work, the main agent coordinates and is the primary implementation writer. Use up to two auxiliary agents for bounded discovery, research, validation, and review when useful. Keep implementation with the main agent unless the user explicitly changes this preference; preserve the user's active model and effort selection. Task size or available slots alone do not require delegation.
 - Use direct single-agent work when no independent assignment improves evidence, latency, or isolation. Do not create a scout or critic merely to satisfy a process tier.
-- Keep fanout intentional: one or two agents is normal for non-trivial tasks; use three only for clearly independent discovery, research, or validation scopes. Treat configured thread capacity as headroom, not policy.
 - Keep the existing generic roles: `explorer` maps relevant files, systems, docs, workflows, data, dependencies, tests, and risks; `researcher` verifies current or source-backed facts; `worker` executes one bounded task with exact write scope; `tester` runs validations, benchmarks, measurements, and failure summaries; `reviewer` checks final risk, correctness, regression, scope, and evidence. The `guardian_subagent` role is reserved for approval and permission review, not normal task delegation.
 - Explicit user instructions, tool restrictions, sandbox/approval policy, and active modes override delegation defaults. In Plan Mode or other no-write contexts, plan the ledger and subtasks but do not create ledger files or edit state until writes are allowed.
 - For bounded autonomous maintenance loops, create or resume the private ledger first and preserve the existing dirty baseline. Select one small slice at a time from, in order, an assigned queue or PRD, a failing validation or drift signal, a repo-contract gap, or narrow docs/tests/tooling upkeep; do not mine broad TODOs or expand scope opportunistically. Use subagents to reduce context load or parallelize safe read-only work when useful, keep implementation with the main agent, validate proportionally, require review evidence, and get explicit approval before push, deploy, cron, destructive commands, adapter reshapes, migrations, auth, dependency installs, or external mutation.
@@ -242,8 +241,10 @@ For the full framework catalog, resolve `localsetup path doc SKILLS.md` and
 to the task. Package frontmatter and generated catalogs own descriptions, tags,
 and pack membership; do not duplicate their lists in platform context.
 
-Load an explicitly named available skill directly. Use `ls-task-skill-matcher`
-when selection is unclear, following the matching procedure below.
+Load an explicitly named available skill directly. For a clear match, proceed
+within the user's authority. Use `ls-task-skill-matcher` for recommendations or
+uncertainty. Choose a sequence once for a batch unless the user asks to choose
+at each step. A recommendation alone never authorizes an action.
 
 OmniRoute has one ambiguous-task/preflight router, `ls-omniroute-task-triage`: route
 classified read-only discovery to ls-omniroute-model-discovery, mutation to ls-omniroute-admin-automation, and source/coverage maintenance to ls-omniroute-skills-update. These owners remain distinct after catalog consolidation.
@@ -259,9 +260,7 @@ guides and compatibility examples. Passing generated-file checks alone is not
 evidence that authored prose is current. This guidance does not install a release
 workflow or authorize publication in a converted repository.
 
-## Task-to-skill matching (default)
-
-### Observable agent family terminal
+## Observable agent family terminal
 
 Keep one active UX session per owning agent and execution machine for the agent's
 lifespan. Its admitted subagents and concurrent shell commands share that machine's
@@ -341,7 +340,7 @@ actual terminal render after resizing before accepting a UI change.
 Explicit control selections must repaint the qualified viewer even when the
 selected value is unchanged, while preserving workload processes and output.
 
-### Live configuration, signatures and traceability
+## Live configuration, signatures and traceability
 
 Use one shared configuration lifecycle across framework owners rather than
 independent polling and persistence loops. Its cadence is an integer from 1 to
@@ -368,7 +367,7 @@ changes, including actor, machine, operation, revision, content digest and resul
 Keep secrets and raw sensitive data out of those records. Describe the supported
 traceability controls and their limits without claiming HIPAA or SOX compliance.
 
-### Linux automation and the built-in agent boundary
+## Linux automation and the built-in agent boundary
 
 The built-in LSCli agent must obtain filesystem, process and network effects
 through the shared CLI broker and its live capability grants. Enforce confinement
@@ -484,12 +483,6 @@ pack. Use their shared tool instead of creating per-agent transport or sizing
 logic. Reuse existing task authority; ask again only for changed scope, actual
 authentication, new deployment authority, or interruption beyond idle-first
 maintenance. Preserve the target repository's protected-pane/transport rules.
-- Treat as **batch** when user request includes multiple distinct subtasks, or says "batch", "multiple steps", or "run the whole thing". Otherwise treat as **single task**.
-- If user names a specific skill, load it directly. Do not run task-skill-matcher.
-- If uncertain which skill fits, or user asks "what skill should I use?" / "pick the best", load `ls-task-skill-matcher`.
-- **Single task:** if one clear installed match exists, ask once "Use this skill?" before loading. If `ls-find-public-skills` is available to the current client, delegate complementary public suggestions to it; include up to 3 returned recommendations in the same response (one-line reason each), preserving discovery's index-status disclosures and any pending user question. Otherwise report public discovery unavailable with no recommendations and continue installed-skill selection; do not read the index as a fallback or automatically install a package.
-- **Batch / long-running:** prompt once at start with options: auto-pick for whole job, parcel-by-parcel prompts, or parcel auto-pick. If auto-pick is chosen, show planned skill sequence first, then proceed without repeated skill prompts.
-- Keep this section short. Full behavior lives in `ls-task-skill-matcher` and `ls/docs/TASK_SKILL_MATCHING.md`.
 
 ## Commands
 localsetup doctor

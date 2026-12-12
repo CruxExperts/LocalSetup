@@ -126,7 +126,7 @@
     ],
     "provenance": {
       "artifact_path": "ls/docs/_generated/facts.json",
-      "artifact_sha256": "577d4532e0f10a4a1bc51b559186145391ab1ff957bda9436681749dec8b7da0",
+      "artifact_sha256": "c90b6088ed94cc4307d52643cea133cbc2afc1d98886e955ab8829999f6a4acb",
       "emitter": "generate-docs",
       "framework_version": "4.95.2",
       "schema_version": 1,
@@ -172,7 +172,7 @@
           "context",
           "bootstrap"
         ],
-        "version": "1.9"
+        "version": "1.10"
       },
       {
         "class": "core",
@@ -243,7 +243,7 @@
           "routing",
           "skills"
         ],
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "class": "core",
@@ -418,7 +418,7 @@
           "compliance",
           "framework"
         ],
-        "version": "1.2"
+        "version": "1.3"
       },
       {
         "class": "framework-governance",
@@ -2018,7 +2018,7 @@
           "agent",
           "routing"
         ],
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "class": "specialized",
@@ -3937,7 +3937,7 @@
   },
   "provenance": {
     "artifact_path": "ls/docs/_generated/docs-truth-map.json",
-    "artifact_sha256": "a38c9873fde5bab13cb4a5648a3b5a0825ba72babbdcc2980c76bee9da272f69",
+    "artifact_sha256": "01b25750636b4e8ab2887115175f9bfdbf05270b3d3d222c5b937ffcb8294093",
     "emitter": "docs-align",
     "framework_version": "4.95.2",
     "schema_version": 1,
@@ -6517,7 +6517,6 @@
               "ls/docs/WORKFLOW_STANDARD.md"
             ],
             "required_skills": [
-              "ls-agent-capability-routing",
               "ls-task-skill-matcher"
             ],
             "required_tools": [],

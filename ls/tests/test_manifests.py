@@ -299,6 +299,15 @@ def test_framework_docs_lifecycle_frontmatter_is_recursive() -> None:
     assert stale == []
 
 
+def test_experimental_routing_requires_an_explicit_choice() -> None:
+    normal = resolve_package_selection(ROOT, preset="normal")
+    assert "ls-wf-lscli-compact-worker" in normal.workflows
+    assert "ls-agent-capability-routing" not in normal.skills
+    assert "ls-agent-capability-routing" in selected_skill_names(ROOT, ["experimental"])
+    selected = resolve_package_selection(ROOT, preset="custom", skills=["ls-agent-routing"])
+    assert selected.skills == ["ls-agent-capability-routing"]
+
+
 def test_catalog_validation_and_pack_selection() -> None:
     root = Path(__file__).resolve().parents[2]
 

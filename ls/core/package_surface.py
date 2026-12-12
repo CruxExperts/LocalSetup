@@ -30,12 +30,14 @@ def validate_package_surfaces(repo_root: Path, *, home: Path) -> dict[str, Any]:
                         destination,
                         package_name=source.name,
                         package_type=package_type,
-                        private_paths=pack.private_paths,
+                        pack=pack,
                         home=home,
                         runtime_package_root=package_root,
                         emitter="package-surface-validation",
                     )
-                    validation = validate_materialized_package(destination, repo_root=root, home=home, runtime_package_root=package_root)
+                    validation = validate_materialized_package(
+                        destination, repo_root=root, pack=pack, home=home, runtime_package_root=package_root,
+                    )
                 except Exception as exc:
                     validation = {"ok": False, "issues": [str(exc)]}
                 if not validation["ok"]:

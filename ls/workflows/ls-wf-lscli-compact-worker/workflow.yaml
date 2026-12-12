@@ -3,7 +3,6 @@ display_name: LSCli Compact Worker Qualification
 aliases: ["lscli compact worker", "qualify local compact worker", "ls-workflow-lscli-compact-worker"]
 invocation: Use when evaluating or assigning one bounded local compact-model task through existing LSCli profiles and the native tool runner; do not create a parallel runner.
 required_skills:
-  - ls-agent-capability-routing
   - ls-task-skill-matcher
 required_tools: []
 required_docs:
@@ -23,12 +22,12 @@ gates:
   - id: measured_task_evidence
     rule: On representative bounded tasks, report task completion, invalid tool calls, context use, latency, and resource use before tuning; preserve working profiles unless comparative evidence justifies a change.
   - id: bounded_assistants_and_review
-    rule: Keep at most two delegated assistants concurrent. Follow active client role configuration and choose the least costly available role capable of bounded research, implementation, or tests at an appropriate effort. Use an independent reviewer with capability matched to the risk for material-risk or policy-sensitive outcomes. Preserve the user's active controller selection; the Agent-* lane matrix does not select a client model or effort, and this workflow does not change global routing.
+    rule: Keep at most two delegated assistants concurrent. Follow active client role configuration and choose the least costly available role capable of bounded research, implementation, or tests at an appropriate effort. Use an independent reviewer with capability matched to the risk for material-risk or policy-sensitive outcomes. Preserve the user's active controller selection and global routing.
   - id: conservative_escalation
     rule: Stop dispatch on scope drift, invalid or repeated tool calls, failed checks, resource/deadline breach, ambiguous authority, or uncertain checkpoint; retain evidence and escalate to the controller. Route material findings to a read-only reviewer whose capability matches the risk; do not expand grants or tune/rewrite profiles to suppress a failure.
 phases:
   - id: classify_and_split
-    summary: Use task matching and routing guidance; classify the request as one independent slice, identify inputs and risk, then split coupled work before any worker dispatch.
+    summary: Identify inputs and risk, isolate one independently verifiable task and check the active client's role and tool permissions before dispatch.
   - id: qualify_candidate
     summary: Keep endpoint handshake evidence separate from actual native tool round-trip evidence. Capture exact candidate/template/parser/profile revisions and bounded task measurements; do not alter a working profile without comparative evidence.
   - id: packet_and_dispatch
@@ -54,4 +53,4 @@ smoke:
     check: The workflow requires an observed native tool call/result round trip through the actual LSCli runner
 migration:
   source: Ad hoc requests to qualify or delegate compact-model work through LSCli
-  note: Compose existing provider profiles, LSCli native runner, agent-routing, and task-matching guidance. Replace implicit or handshake-only compact-worker claims with exact candidate/template/parser revision and bounded task evidence. Preserve existing working profiles and migrate no runner, global model preference, or authority; capture smoke metadata for each candidate before any tuning.
+  note: Use existing provider profiles, the LSCli native runner and task matching. The experimental static lane selector remains available by explicit choice. Replace implicit or handshake-only compact-worker claims with exact candidate/template/parser revision and bounded task evidence. Preserve existing working profiles and authority. Capture smoke metadata for each candidate before any tuning.

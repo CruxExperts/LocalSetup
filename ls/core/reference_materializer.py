@@ -11,6 +11,7 @@ import yaml
 
 from .lockfile import save_json
 from .manifests import load_pack_config
+from .models import PackConfig
 from .package_content.copy import copy_source_tree as _copy_source_tree
 from .path_contract import resolve_token
 from .paths import expand_user_path
@@ -728,11 +729,13 @@ def materialize_package_artifact(
     package_name: str,
     package_type: str,
     private_paths: list[str] | None = None,
+    pack: PackConfig | None = None,
     home: Path | None = None,
     runtime_package_root: Path | None = None,
     emitter: str,
 ) -> dict[str, Any]:
-    private_paths = private_paths or []
+    if private_paths is None:
+        private_paths = pack.private_paths if pack is not None else []
     if not source.is_dir():
         raise ValueError(f"missing package source: {source}")
     source_only_metadata = _source_only_metadata(source, private_paths)
@@ -833,6 +836,7 @@ def materialize_package_artifact(
     manifest["validation"] = validate_materialized_package(
         destination,
         repo_root=repo_root,
+        pack=pack,
         check_digest=False,
         home=home,
         runtime_package_root=runtime_package_root,
@@ -860,6 +864,7 @@ def validate_materialized_package(
     package_root: Path,
     *,
     repo_root: Path | None = None,
+    pack: PackConfig | None = None,
     check_digest: bool = True,
     home: Path | None = None,
     runtime_package_root: Path | None = None,
@@ -944,12 +949,14 @@ def validate_materialized_package(
     if repo_root is not None:
         localsetup_roots.append((repo_root / "ls").resolve(strict=False))
         try:
-            pack = load_pack_config(repo_root)
+            pack = pack or load_pack_config(repo_root)
             localsetup_roots.append(expand_user_path(pack.package_root, home or Path.home()).resolve(strict=False))
         except Exception:
             pass
     if runtime_package_root is not None:
-        localsetup_roots.append(runtime_package_root.expanduser().resolve(strict=False))
+        runtime_root = runtime_package_root.expanduser().resolve(strict=False)
+        if runtime_root not in localsetup_roots:
+            localsetup_roots.append(runtime_root)
     for text_path in sorted(path for path in package_root.rglob("*") if path.is_file() and path.suffix in TEXT_SUFFIXES):
         if REFERENCE_BUNDLE_PATH.as_posix() in text_path.as_posix():
             continue

@@ -1,14 +1,15 @@
 ---
 name: ls-agent-capability-routing
-description: Use when choosing a LocalSetup Agent-* lane for exploration, research, bounded implementation, or review. Consult the static capability matrix; do not probe account or network availability.
+description: Use only for an explicit request to reproduce a LocalSetup Agent-* lane recommendation from the experimental static matrix. The active client owns model, effort and worker selection.
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # LocalSetup Agent Routing
 
-Use this skill when a bounded task needs a deterministic, reviewed `Agent-*`
-lane recommendation. The selector reads only its bundled matrix and writes a
+Use this skill for compatibility with an existing `Agent-*` request or receipt.
+For ordinary delegation use the active client's role configuration directly.
+The selector reads only its bundled matrix and writes a
 share-safe JSON receipt. It does not select a client model, effort, permission,
 or worker configuration.
 

@@ -16,6 +16,8 @@ from typing import Any
 
 import yaml
 
+from .skills import skill_header
+
 CONTRACT_VERSION = 1
 MAX_ENTRIES = 1024
 MAX_FILES = 4096
@@ -160,9 +162,10 @@ def inspect_external_skill(path: Path, scope: str) -> ExternalSkill:
         raise ValueError("External skill source must not use symlink aliases")
     original = _regular_bytes(path / "SKILL.md", MAX_SKILL_BYTES)
     raw = original.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
-    if not raw.startswith("---\n") or "\n---\n" not in raw[4:]:
+    header = skill_header(raw)
+    if header is None:
         raise ValueError("Skill requires YAML frontmatter")
-    frontmatter = yaml.safe_load(raw[4:raw.index("\n---\n", 4)])
+    frontmatter = yaml.safe_load(header)
     if not isinstance(frontmatter, dict):
         raise ValueError("Skill frontmatter must be a mapping")
     name, description = frontmatter.get("name"), frontmatter.get("description")
