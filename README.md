@@ -115,15 +115,14 @@ The guided installer explains the options, lets you select packages and supporte
 **Version:** 4.96.0<br>
 
 <!-- release-summary:start -->
-## What's new in 4.96.0
+## What's new in 4.96.1
 
-LocalSetup 4.96.0 speeds up skill and workflow selection and simplifies skill discovery.
+LocalSetup 4.96.1 clarifies how maintainers review dependency updates when framework tests are skipped.
 
-- Mixed skill selection took 150 ms, down from 1,106 ms in the same local benchmark. A selection reads each catalog input once and sees source edits on the next operation.
-- Use an available skill for a clear match without a separate selection prompt. Search by published alias, class, or tag and request public discovery when useful.
-- Project recommendations skip dependency and private state folders. Migration scans skip root build output and private maintenance backups while still checking authored documentation.
+- Check the version plan and generated documentation jobs before interpreting skipped tests. A passing manifest check alone does not establish compatibility.
+- The maintenance guide now distinguishes checking that workflows use the same GitHub Actions revision from verifying that revision against the upstream release.
 
-See the [4.96.0 release guide](ls/docs/releases/4.96.0.md) for compatibility, updating, and verification.
+See the [4.96.1 release guide](ls/docs/releases/4.96.1.md) for compatibility, updating, and verification.
 <!-- release-summary:end -->
 
 </details>

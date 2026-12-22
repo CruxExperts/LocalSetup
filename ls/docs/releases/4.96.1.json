@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "version": "4.96.1",
+  "source_commit": "4c4d87205ad25dbea06d21c299ea215fec1ad948",
+  "baseline_tag": "v4.96.0",
+  "summary": "LocalSetup 4.96.1 clarifies how maintainers review dependency updates when framework tests are skipped.",
+  "highlights": [
+    {"text": "Check the version plan and generated documentation jobs before interpreting skipped tests. A passing manifest check alone does not establish compatibility.", "evidence": ["ls/docs/REPO_MAINTENANCE.md"]},
+    {"text": "The maintenance guide now distinguishes checking that workflows use the same GitHub Actions revision from verifying that revision against the upstream release.", "evidence": ["ls/docs/REPO_MAINTENANCE.md"]}
+  ],
+  "compatibility": ["This documentation update leaves runtime behavior, dependencies and workflow pins unchanged."],
+  "update": ["No migration is needed. Maintainers can consult the updated Repository Maintenance guide directly."],
+  "verification": ["Verify the signed tag, build provenance, archive .sha256 checksum and .cdx.json software bill of materials before adoption."]
+}
