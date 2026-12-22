@@ -327,8 +327,8 @@
     "workflow"
   ],
   "counts": {
-    "docs": 581,
-    "framework_docs": 133,
+    "docs": 582,
+    "framework_docs": 134,
     "generated_docs": 5,
     "platforms": 20,
     "public_docs": 6,
@@ -1915,6 +1915,16 @@
       "owner_package": "",
       "owner_skill": "ls-github-release-publishing",
       "path": "ls/docs/releases/4.96.0.md",
+      "status": "ACTIVE",
+      "version": "4.96"
+    },
+    {
+      "class": "framework",
+      "has_frontmatter": true,
+      "managed_blocks": [],
+      "owner_package": "",
+      "owner_skill": "ls-github-release-publishing",
+      "path": "ls/docs/releases/4.96.1.md",
       "status": "ACTIVE",
       "version": "4.96"
     },
@@ -6603,16 +6613,16 @@
   ],
   "provenance": {
     "artifact_path": "ls/docs/_generated/docs-inventory.json",
-    "artifact_sha256": "48591e6d1df1cff7edde9d94635f931b0cd57db71d4bb7c7d2abea2b43a5a05a",
+    "artifact_sha256": "d385bb6dcd487a2dc830598685584501d07f7ed8a9d1d55c5689c2e974d80bdc",
     "emitter": "docs-align",
-    "framework_version": "4.96.0",
+    "framework_version": "4.96.1",
     "schema_version": 1,
-    "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
+    "source_commit": "9c62766f5fac8e4b7aa21c53f5088db101589139",
     "source_dirty": true,
-    "source_provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
-    "source_root_id": "6a292fc6f2d9d46bc6f7c934bdcb740d4d6a06301c4458a5068c658a436e28cb",
+    "source_provenance_hash": "29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df",
+    "source_root_id": "29ff01a57dfdaf664513d1ee949a0570619fe5e446bba803a3aabeba5b906dbf",
     "source_tag": null,
-    "source_tree_sha": "177896058e2c13c4817df72af0fb1b9193e32fb4"
+    "source_tree_sha": "ad11f74f6ec06f110b56992c977f0c62f34be5f0"
   },
   "repo": ".",
   "schema_version": "1.0",

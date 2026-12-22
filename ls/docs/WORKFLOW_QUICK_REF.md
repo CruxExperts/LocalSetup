@@ -4,10 +4,10 @@ version: 4.96
 owner_package: generate-docs
 localsetup_provenance:
   schema_version: 1
-  source_provenance_hash: ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056
+  source_provenance_hash: 29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df
   emitter: generate-docs
-framework_version: 4.96.0
-source_commit: 81d55eae3af5f24c67cd1c0ec7949b44319f39b9
+framework_version: 4.96.1
+source_commit: 9c62766f5fac8e4b7aa21c53f5088db101589139
 artifact_sha256: 80cd1f9f8b41e923bd3534df6a00b134cd596c80c4ad7e7529f837b8f7a5f28a
 ---
 # Workflow quick reference

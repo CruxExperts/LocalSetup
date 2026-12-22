@@ -252,14 +252,14 @@
     "artifact_path": "ls/docs/_generated/docs-asset-manifest.json",
     "artifact_sha256": "f757bc8e39f708af157ee6f777eaf0e044021005a62ce49546b214cd2e66e95a",
     "emitter": "docs-align",
-    "framework_version": "4.96.0",
+    "framework_version": "4.96.1",
     "schema_version": 1,
-    "source_commit": "81d55eae3af5f24c67cd1c0ec7949b44319f39b9",
+    "source_commit": "9c62766f5fac8e4b7aa21c53f5088db101589139",
     "source_dirty": true,
-    "source_provenance_hash": "ac52cfa126585c92ee497b84c1c1cbd189860419116b98a464d571270463d056",
-    "source_root_id": "6a292fc6f2d9d46bc6f7c934bdcb740d4d6a06301c4458a5068c658a436e28cb",
+    "source_provenance_hash": "29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df",
+    "source_root_id": "29ff01a57dfdaf664513d1ee949a0570619fe5e446bba803a3aabeba5b906dbf",
     "source_tag": null,
-    "source_tree_sha": "177896058e2c13c4817df72af0fb1b9193e32fb4"
+    "source_tree_sha": "ad11f74f6ec06f110b56992c977f0c62f34be5f0"
   },
   "schema_version": "1.0"
 }
