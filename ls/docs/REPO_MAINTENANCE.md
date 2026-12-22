@@ -26,11 +26,12 @@ Exercise Pydantic validation, OpenAI client construction and closure, and offlin
 Boto3 signing without sending provider requests. Keep optional dependency groups
 and generated runtime locks aligned; a clean manifest alone is not consumer proof.
 
-Treat passing dependency and bootstrap checks separately from framework test
-coverage. Failed version or documentation prerequisites can skip every framework
-shard; skipped shards are neither passing tests nor evidence of a dependency
-runtime regression. Prepare version and generated-document synchronization
-through the canonical publish preflight before publishing dependency updates.
+If a dependency PR passes manifest validation but skips the framework tests,
+check the version and generated documentation jobs first. Compare `current_version`
+with `target_version` in the version plan. If they differ, prepare the reviewed
+update on a release branch, run the [local gates](#required-local-gates), and
+check the resulting commit in CI. Skipped tests establish neither compatibility
+nor a runtime regression.
 
 ## Test resource safety
 
@@ -408,10 +409,12 @@ does not match the accepted manifest, resolution, and exported bytes. Validate
 the affected consumers before release, including image tooling for development
 Pillow updates. See [managed dependency lock exports](SDK_FORK.md#managed-dependency-lock-exports).
 
-When refreshing full-commit GitHub Actions pins, update the corresponding exact-pin
-assertions in `test_qc_patrol.py` alongside the workflows. The setup action version
-and its selected uv version are separate inputs; changing the action pin does not
-implicitly change the uv runtime used by validation and publication.
+For GitHub Actions updates, change the reviewed commit SHA in every workflow
+that uses the action. Run `test_workflow_dependency_actions_are_pinned_and_cache_bounded`
+in [`test_qc_patrol.py`](../tests/test_qc_patrol.py) to check for full, consistent
+pins and `setup-uv` cache pruning. The test compares workflows with one another,
+not with an approved list of hashes. Verify the revision against the upstream
+release separately.
 
 Run these before a maintainer release or broad automation change:
 
