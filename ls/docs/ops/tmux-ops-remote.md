@@ -38,6 +38,13 @@ does not establish host admission or authorize an operation. Authentication
 input remains separate from workload stdin, and unknown outcomes require
 read-only reconciliation rather than replay.
 
+If a remote sudo process is still running at timeout, the original supervisor
+can retain its eventual exit code for up to two minutes in a separate private
+`<operation-id>.sudo-exit.json` receipt. Only the original child is observed.
+An exit code does not prove that a detached service started, that output was
+complete, or that the protected pane may accept input. Missing evidence leaves
+the original timeout unresolved. Never repeat the original command to obtain it.
+
 ## One-off controller-owned diagnostics
 
 For an explicitly authorized diagnostic on a host that is not enrolled in

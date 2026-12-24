@@ -95,7 +95,7 @@ class SudoProxy:
         if state.get("event")=="sudo" and state.get("status")=="started":
             self.pid=state.get("sudo_pid")
         if not self._current(): raise RuntimeError("sudo owner changed")
-    def _record_sudo(self):
+    def _record_sudo(self, *, late_exit=None):
         directory=os.path.join(SUDO_RECEIPT_ROOT,self.binding_key)
         fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
         try:
@@ -104,11 +104,28 @@ class SudoProxy:
             if not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.geteuid() or stat.S_IMODE(info.st_mode)!=0o700:
                 raise PermissionError("managed sudo receipt directory is not private")
             receipt=dict(self.sudo_state); receipt["operation_id"]=request_id
-            descriptor=os.open(request_id+".sudo.json",os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=fd)
+            suffix=".sudo.json"
+            if late_exit is not None:
+                # Never revise the timeout or infer that its descendants finished.
+                suffix=".sudo-exit.json"
+                receipt={"operation_id":request_id,"binding_key":self.binding_key,
+                         "sudo_pid":receipt["sudo_pid"],"sudo_start_time":receipt["sudo_start_time"],
+                         "returncode":late_exit,"status":"child-exited"}
+            descriptor=os.open(request_id+suffix,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=fd)
             with os.fdopen(descriptor,"w",encoding="utf-8") as stream:
                 json.dump(receipt,stream,sort_keys=True,separators=(",",":"))
                 stream.write("\n"); stream.flush(); os.fsync(stream.fileno())
+            os.fsync(fd)
         finally: os.close(fd)
+    def _collect_late_exit(self,process):
+        try:
+            # Wait on the original Popen only. Never signal a PID or retry sudo.
+            code=process.wait(timeout=120)
+            if type(code) is int and process.pid==self.sudo_state.get("sudo_pid"):
+                self._record_sudo(late_exit=code)
+        except (subprocess.TimeoutExpired,OSError):
+            # A missing sidecar leaves the original unknown outcome fenced.
+            return
     def _run(self):
         import threading
         # Drain both pipes throughout the command. Bound retained output, not
@@ -152,6 +169,10 @@ class SudoProxy:
             self.result=result; self.sudo_state=result.safe_state()
             self.returncode=result.returncode if type(result.returncode) is int else 75
             self._record_sudo()
+            if (self.sudo_state.get("status")=="unknown" and result.process is not None
+                    and result.process.pid==self.sudo_state.get("sudo_pid")
+                    and self.sudo_state.get("sudo_start_time") is not None):
+                threading.Thread(target=self._collect_late_exit,args=(result.process,),daemon=False).start()
         except BaseException:
             self.returncode=75
             self.sudo_state={"status":"unknown","detail":"remote sudo runtime could not be reconciled"}

@@ -220,3 +220,33 @@ def test_managed_inspection_fences_staged_receipt_after_prompt_generation_change
     assert observed.state == "unknown"
     assert json.loads(receipt_path.read_text(encoding="utf-8"))["state"] == "unknown"
     assert lease.is_dir(), "a stale staged lease stays fenced for safe reconciliation"
+
+
+def test_remote_late_exit_is_separate_and_never_replaces_timeout(tmp_path: Path) -> None:
+    import subprocess
+    from ls.core.terminal_ops.remote_sudo_runtime import REMOTE_SUDO_SUPPORT
+
+    request = 'd' * 32
+    namespace = {'os': os, 'json': json, 'subprocess': subprocess,
+                 'SUDO_RECEIPT_ROOT': str(tmp_path), 'request_id': request}
+    exec(REMOTE_SUDO_SUPPORT, namespace)
+    cls = namespace['SudoProxy']
+    proxy = cls.__new__(cls)
+    proxy.binding_key = 'c' * 64
+    directory = tmp_path / proxy.binding_key
+    directory.mkdir(mode=0o700)
+    directory.chmod(0o700)
+    with subprocess.Popen([sys.executable, '-c', 'raise SystemExit(9)']) as proc:
+        proxy.sudo_state = {'status': 'unknown', 'sudo_pid': proc.pid, 'sudo_start_time': 123}
+        proxy._record_sudo()
+        timeout = directory / f'{request}.sudo.json'
+        before = timeout.read_bytes()
+        proxy._collect_late_exit(proc)
+        late = directory / f'{request}.sudo-exit.json'
+        assert json.loads(late.read_text()) == {
+            'operation_id': request, 'binding_key': proxy.binding_key, 'status': 'child-exited',
+            'sudo_pid': proc.pid, 'sudo_start_time': 123, 'returncode': 9}
+        proxy._collect_late_exit(proc)
+        assert timeout.read_bytes() == before
+        assert json.loads(timeout.read_text())['status'] == 'unknown'
+        assert late.stat().st_mode & 0o077 == 0
