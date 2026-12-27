@@ -115,14 +115,14 @@ The guided installer explains the options, lets you select packages and supporte
 **Version:** 4.96.1<br>
 
 <!-- release-summary:start -->
-## What's new in 4.96.1
+## What's new in 4.96.2
 
-LocalSetup 4.96.1 clarifies how maintainers review dependency updates when framework tests are skipped.
+LocalSetup 4.96.2 can record how a remote sudo process exited after a timeout without running the command again.
 
-- Check the version plan and generated documentation jobs before interpreting skipped tests. A passing manifest check alone does not establish compatibility.
-- The maintenance guide now distinguishes checking that workflows use the same GitHub Actions revision from verifying that revision against the upstream release.
+- For up to two minutes after a timeout, the supervisor watches the original sudo process. If it exits, the supervisor saves its exit code in a separate private receipt.
+- The original timeout record stays intact. A late exit code alone cannot tell you whether a detached service started or whether you received all the output.
 
-See the [4.96.1 release guide](ls/docs/releases/4.96.1.md) for compatibility, updating, and verification.
+See the [4.96.2 release guide](ls/docs/releases/4.96.2.md) for compatibility, updating, and verification.
 <!-- release-summary:end -->
 
 </details>

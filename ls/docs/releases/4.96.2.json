@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "version": "4.96.2",
+  "source_commit": "40e74b60c3779ef0e4d3dcb5f304da609c27c32d",
+  "baseline_tag": "v4.96.1",
+  "summary": "LocalSetup 4.96.2 can record how a remote sudo process exited after a timeout without running the command again.",
+  "highlights": [
+    {"text": "For up to two minutes after a timeout, the supervisor watches the original sudo process. If it exits, the supervisor saves its exit code in a separate private receipt.", "evidence": ["ls/core/terminal_ops/remote_sudo_runtime.py", "ls/docs/ops/tmux-ops-remote.md"]},
+    {"text": "The original timeout record stays intact. A late exit code alone cannot tell you whether a detached service started or whether you received all the output.", "evidence": ["ls/tests/test_terminal_unknown_fence.py", "ls/docs/ops/tmux-ops-remote.md"]}
+  ],
+  "compatibility": ["The new receipt is optional. A timeout still leaves the operation's outcome unknown and does not authorize further input."],
+  "update": ["No migration is needed. After a timeout, check the remote state without repeating the command."],
+  "verification": ["Verify the signed tag, build provenance, archive .sha256 checksum and .cdx.json software bill of materials before adoption."]
+}
