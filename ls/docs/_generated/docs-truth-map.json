@@ -126,16 +126,16 @@
     ],
     "provenance": {
       "artifact_path": "ls/docs/_generated/facts.json",
-      "artifact_sha256": "68aae361cbc6c8240c5f1eb96eb1283bd1448035c03d530a2634730f9ae1770b",
+      "artifact_sha256": "d45bf37ff29ee80a663d7567b7a79ddf008b1c076340691ac7570550fd4eacd1",
       "emitter": "generate-docs",
-      "framework_version": "4.96.1",
+      "framework_version": "4.96.2",
       "schema_version": 1,
-      "source_commit": "9c62766f5fac8e4b7aa21c53f5088db101589139",
+      "source_commit": "bd1b846a2cce070ca1b97c24908f10b482cc66c8",
       "source_dirty": true,
-      "source_provenance_hash": "29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df",
-      "source_root_id": "29ff01a57dfdaf664513d1ee949a0570619fe5e446bba803a3aabeba5b906dbf",
+      "source_provenance_hash": "72686d27a9118ddb1500f10185e3dfef1c08191a2f99e94964f0f618758ca6c1",
+      "source_root_id": "5c2dd7f17fa0af37518191e585dfa29005daeb6034cc9059fd79835cfe09457f",
       "source_tag": null,
-      "source_tree_sha": "ad11f74f6ec06f110b56992c977f0c62f34be5f0"
+      "source_tree_sha": "0baa1b87327deb5f699b55078907ce70e09e1ad2"
     },
     "skill_count": 115,
     "skills": [
@@ -2070,7 +2070,7 @@
         "version": "1.0"
       }
     ],
-    "version": "4.96.1",
+    "version": "4.96.2",
     "workflow_count": 22,
     "workflows": [
       {
@@ -2222,14 +2222,14 @@
       "artifact_path": "ls/docs/_generated/skill-taxonomy.json",
       "artifact_sha256": "3748c9f3ed45a4bb66d591327dbc435014bd7bc4c66dc1e04faff1f650a75a79",
       "emitter": "generate-docs",
-      "framework_version": "4.96.1",
+      "framework_version": "4.96.2",
       "schema_version": 1,
-      "source_commit": "9c62766f5fac8e4b7aa21c53f5088db101589139",
+      "source_commit": "bd1b846a2cce070ca1b97c24908f10b482cc66c8",
       "source_dirty": true,
-      "source_provenance_hash": "29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df",
-      "source_root_id": "29ff01a57dfdaf664513d1ee949a0570619fe5e446bba803a3aabeba5b906dbf",
+      "source_provenance_hash": "72686d27a9118ddb1500f10185e3dfef1c08191a2f99e94964f0f618758ca6c1",
+      "source_root_id": "5c2dd7f17fa0af37518191e585dfa29005daeb6034cc9059fd79835cfe09457f",
       "source_tag": null,
-      "source_tree_sha": "ad11f74f6ec06f110b56992c977f0c62f34be5f0"
+      "source_tree_sha": "0baa1b87327deb5f699b55078907ce70e09e1ad2"
     },
     "schema_version": 1,
     "skills": [
@@ -3937,16 +3937,16 @@
   },
   "provenance": {
     "artifact_path": "ls/docs/_generated/docs-truth-map.json",
-    "artifact_sha256": "c258888b710823e8603047c1ee5ab6c06899bad17833f2e5b645ce46fea01c5f",
+    "artifact_sha256": "86be7fe903519b9e09c43f5f6a5bcbf8e78d436566b7594b693da0ef90947ad3",
     "emitter": "docs-align",
-    "framework_version": "4.96.1",
+    "framework_version": "4.96.2",
     "schema_version": 1,
-    "source_commit": "9c62766f5fac8e4b7aa21c53f5088db101589139",
+    "source_commit": "bd1b846a2cce070ca1b97c24908f10b482cc66c8",
     "source_dirty": true,
-    "source_provenance_hash": "29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df",
-    "source_root_id": "29ff01a57dfdaf664513d1ee949a0570619fe5e446bba803a3aabeba5b906dbf",
+    "source_provenance_hash": "72686d27a9118ddb1500f10185e3dfef1c08191a2f99e94964f0f618758ca6c1",
+    "source_root_id": "5c2dd7f17fa0af37518191e585dfa29005daeb6034cc9059fd79835cfe09457f",
     "source_tag": null,
-    "source_tree_sha": "ad11f74f6ec06f110b56992c977f0c62f34be5f0"
+    "source_tree_sha": "0baa1b87327deb5f699b55078907ce70e09e1ad2"
   },
   "schema_version": "1.0",
   "truths": {
@@ -4609,6 +4609,11 @@
           "owner_package": "",
           "owner_skill": "ls-github-release-publishing",
           "path": "ls/docs/releases/4.96.1.md"
+        },
+        {
+          "owner_package": "",
+          "owner_skill": "ls-github-release-publishing",
+          "path": "ls/docs/releases/4.96.2.md"
         },
         {
           "owner_package": "",
@@ -6358,14 +6363,14 @@
       }
     },
     "version": {
-      "facts_version": "4.96.1",
-      "pyproject_version": "4.96.1",
+      "facts_version": "4.96.2",
+      "pyproject_version": "4.96.2",
       "sources": [
         "VERSION",
         "pyproject.toml",
         "ls/docs/_generated/facts.json"
       ],
-      "value": "4.96.1"
+      "value": "4.96.2"
     },
     "workflow_catalog": {
       "sources": [

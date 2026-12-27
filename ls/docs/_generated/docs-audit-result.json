@@ -9,14 +9,14 @@
     "artifact_path": "ls/docs/_generated/docs-audit-result.json",
     "artifact_sha256": "e82619e42f31266261fa11fa954df7778b2d19b7f12d224a71a85ec1a8cf31a8",
     "emitter": "docs-align",
-    "framework_version": "4.96.1",
+    "framework_version": "4.96.2",
     "schema_version": 1,
-    "source_commit": "9c62766f5fac8e4b7aa21c53f5088db101589139",
+    "source_commit": "bd1b846a2cce070ca1b97c24908f10b482cc66c8",
     "source_dirty": true,
-    "source_provenance_hash": "29747d3ab801d2282a96279e393b1e6d6fb6efc6ddd8063ea0cb869d9f8075df",
-    "source_root_id": "29ff01a57dfdaf664513d1ee949a0570619fe5e446bba803a3aabeba5b906dbf",
+    "source_provenance_hash": "72686d27a9118ddb1500f10185e3dfef1c08191a2f99e94964f0f618758ca6c1",
+    "source_root_id": "5c2dd7f17fa0af37518191e585dfa29005daeb6034cc9059fd79835cfe09457f",
     "source_tag": null,
-    "source_tree_sha": "ad11f74f6ec06f110b56992c977f0c62f34be5f0"
+    "source_tree_sha": "0baa1b87327deb5f699b55078907ce70e09e1ad2"
   },
   "schema_version": "1.0"
 }

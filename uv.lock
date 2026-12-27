@@ -564,7 +564,7 @@ wheels = [
 
 [[package]]
 name = "localsetup"
-version = "4.96.1"
+version = "4.96.2"
 source = { editable = "." }
 dependencies = [
     { name = "anyio" },
